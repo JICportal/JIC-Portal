@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة الجبيل الصناعية - عمادة شؤون الطلاب</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        jic: {
+                            dark: '#0a0f1d',
+                            card: '#111827',
+                            cardHover: '#1f2937',
+                            cyan: '#06b6d4',
+                            blue: '#3b82f6',
+                            indigo: '#6366f1',
+                            accent: '#00f2fe'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Cairo', 'Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts Cairo & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --jic-bg-main: #0b1329;
+            --jic-bg-dark: #0a0f1d;
+            --jic-card: rgba(17, 24, 39, 0.85);
+            --jic-card-solid: #0f172a;
+            --jic-border: #1e293b;
+            --jic-border-hover: #334155;
+            --jic-cyan: #06b6d4;
+            --jic-cyan-light: #67e8f9;
+            --jic-blue: #3b82f6;
+            --jic-indigo: #6366f1;
+            --jic-accent: #00f2fe;
+            --text-light: #f3f4f6;
+            --text-muted: #94a3b8;
+            --text-body: #cbd5e1;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', 'Inter', sans-serif;
+            background-color: #0b1329;
+            color: #f3f4f6;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(17, 24, 39, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 50%, #6366f1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .bg-gradient-jic {
+            background: linear-gradient(135deg, #0b1b3d 0%, #1e3a8a 50%, #00d2ff 100%);
+        }
+
+        .text-gradient-jic {
+            background: linear-gradient(135deg, #00d2ff 0%, #00f5d4 50%, #7b2cbf 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Custom Scrollbars */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0f1d;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+
+        /* ================= STUDENT AFFAIRS CONTENT (RTL) ================= */
+        .sa-container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Hero Section */
+        .sa-hero {
+            position: relative;
+            background: linear-gradient(135deg, rgba(10, 15, 29, 0.94) 0%, rgba(15, 23, 42, 0.90) 60%, rgba(17, 24, 39, 0.96) 100%);
+            color: #ffffff;
+            padding: 84px 0 96px;
+            overflow: hidden;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .sa-hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, transparent 0%, rgba(10, 15, 29, 0.45) 65%, #0a0f1d 100%);
+            pointer-events: none;
+        }
+
+        .hero-bg-photo {
+            position: absolute;
+            inset: 0;
+            background: url('jic-campus-dome.jpg') center/cover no-repeat;
+            opacity: 0.14;
+            mix-blend-mode: luminosity;
+            pointer-events: none;
+        }
+
+        .geo-shape {
+            position: absolute;
+            border-radius: 12px;
+            pointer-events: none;
+            opacity: 0.14;
+        }
+        .geo-1 {
+            width: 150px;
+            height: 150px;
+            background: #6366f1;
+            top: 12%;
+            left: 11%;
+            transform: rotate(-15deg);
+        }
+        .geo-2 {
+            width: 170px;
+            height: 170px;
+            background: #3b82f6;
+            top: 28%;
+            left: 20%;
+            transform: rotate(-22deg);
+        }
+        .geo-3 {
+            width: 120px;
+            height: 120px;
+            background: #06b6d4;
+            top: 43%;
+            left: 5%;
+            transform: rotate(14deg);
+        }
+        .geo-4 {
+            width: 90px;
+            height: 90px;
+            background: #00f2fe;
+            top: 52%;
+            left: 28%;
+            transform: rotate(-35deg);
+        }
+
+        .hero-grid {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1.25fr 0.85fr;
+            align-items: end;
+            gap: 48px;
+        }
+
+        .hero-eyebrow-ar {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            border-radius: 9999px;
+            padding: 6px 16px;
+            font-size: 12.5px;
+            color: #67e8f9;
+            font-weight: 700;
+            margin-bottom: 22px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .sa-hero h1 {
+            font-size: clamp(32px, 4.5vw, 48px);
+            font-weight: 800;
+            line-height: 1.25;
+            color: #ffffff;
+            margin-bottom: 22px;
+        }
+
+        .sa-hero h1 span {
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 50%, #6366f1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .sa-hero p {
+            font-size: 16px;
+            color: #cbd5e1;
+            max-width: 540px;
+            margin-bottom: 34px;
+            line-height: 1.75;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .btn-primary {
+            background: #06b6d4;
+            color: #020617;
+            padding: 13px 26px;
+            border-radius: 12px;
+            font-size: 14.5px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 10px 25px rgba(6, 182, 212, 0.25);
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: #22d3ee;
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: rgba(17, 24, 39, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            padding: 13px 26px;
+            border-radius: 12px;
+            font-size: 14.5px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .btn-outline:hover {
+            background: #1f2937;
+            border-color: rgba(6, 182, 212, 0.35);
+        }
+
+        .hero-stats {
+            background: rgba(17, 24, 39, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid #1e293b;
+            border-radius: 20px;
+            padding: 26px 20px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .stat-item {
+            padding: 0 10px;
+        }
+
+        .stat-item:not(:last-child) {
+            border-left: 1px solid #1e293b;
+        }
+
+        .stat-item strong {
+            display: block;
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 60%, #6366f1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 4px;
+        }
+
+        .stat-item span {
+            display: block;
+            font-size: 12px;
+            color: #94a3b8;
+            line-height: 1.4;
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            max-width: 660px;
+            margin: 0 auto 52px;
+        }
+
+        .pill-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            color: #67e8f9;
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .pill-tag.indigo {
+            background: rgba(99, 102, 241, 0.15);
+            border-color: rgba(99, 102, 241, 0.35);
+            color: #a5b4fc;
+        }
+
+        .section-header h2 {
+            font-size: clamp(26px, 3.5vw, 34px);
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            font-size: 15px;
+            color: #94a3b8;
+        }
+
+        /* Services Section */
+        .services-section {
+            padding: 88px 0 76px;
+            background: #0b1329;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+            margin-bottom: 64px;
+        }
+
+        .service-card {
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid #1e293b;
+            border-radius: 20px;
+            padding: 26px 22px;
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s, border-color 0.2s, background 0.2s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            border-color: #334155;
+            background: #111827;
+        }
+
+        .service-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            color: #22d3ee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+        }
+
+        .service-card:nth-child(even) .service-icon {
+            background: rgba(99, 102, 241, 0.12);
+            border-color: rgba(99, 102, 241, 0.32);
+            color: #818cf8;
+        }
+
+        .service-card h3 {
+            font-size: 16.5px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .service-card p {
+            font-size: 13.5px;
+            color: #cbd5e1;
+            line-height: 1.7;
+        }
+
+        /* Campus Photo Bento */
+        .campus-gallery {
+            display: grid;
+            grid-template-columns: 1.55fr 1fr;
+            gap: 20px;
+            max-width: 980px;
+            margin: 0 auto;
+        }
+
+        .gallery-main {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 360px;
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .gallery-side {
+            display: grid;
+            grid-template-rows: 1fr 1fr;
+            gap: 20px;
+            height: 360px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 100%;
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .gallery-main img,
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-main::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(10, 15, 29, 0.92) 0%, rgba(15, 23, 42, 0.25) 55%, transparent 100%);
+        }
+
+        .gallery-main-caption {
+            position: absolute;
+            bottom: 20px;
+            right: 22px;
+            z-index: 2;
+            color: #ffffff;
+        }
+
+        .gallery-main-caption strong {
+            display: block;
+            font-size: 16.5px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .gallery-main-caption span {
+            font-size: 12.5px;
+            color: #67e8f9;
+        }
+
+        .gallery-pill {
+            position: absolute;
+            bottom: 14px;
+            right: 14px;
+            background: rgba(10, 15, 29, 0.88);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            color: #f3f4f6;
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 999px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+        }
+
+        /* Promise Section */
+        .promise-section {
+            position: relative;
+            background: linear-gradient(135deg, #0a0f1d 0%, #0f172a 50%, #0b1329 100%);
+            color: #ffffff;
+            padding: 88px 0 96px;
+            overflow: hidden;
+            border-top: 1px solid #1e293b;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .promise-section::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 85% 20%, rgba(59, 130, 246, 0.14) 0%, transparent 45%),
+                        radial-gradient(circle at 15% 80%, rgba(99, 102, 241, 0.16) 0%, transparent 45%);
+            pointer-events: none;
+        }
+
+        .promise-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            max-width: 980px;
+            margin: 0 auto 48px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .promise-card {
+            background: rgba(17, 24, 39, 0.85);
+            border: 1px solid #1e293b;
+            border-radius: 20px;
+            padding: 26px 24px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.28);
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .promise-card:hover {
+            border-color: #334155;
+            transform: translateY(-2px);
+        }
+
+        .promise-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            color: #22d3ee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .promise-card h3 {
+            font-size: 16.5px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #ffffff;
+        }
+
+        .promise-card p {
+            font-size: 13.5px;
+            color: #cbd5e1;
+            line-height: 1.7;
+        }
+
+        /* Responsibilities Card */
+        .responsibilities-box {
+            max-width: 980px;
+            margin: 0 auto;
+            background: rgba(15, 23, 42, 0.92);
+            color: #f3f4f6;
+            border: 1px solid #1e293b;
+            border-radius: 24px;
+            padding: 40px 44px;
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            gap: 36px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .resp-left .eyebrow {
+            font-size: 12px;
+            font-weight: 700;
+            color: #67e8f9;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .resp-left h3 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            color: #ffffff;
+        }
+
+        .resp-left p {
+            font-size: 14px;
+            color: #94a3b8;
+        }
+
+        .resp-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .resp-item {
+            background: rgba(30, 41, 59, 0.65);
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13.5px;
+            font-weight: 500;
+            color: #e2e8f0;
+        }
+
+        .resp-check {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: rgba(6, 182, 212, 0.15);
+            border: 1px solid rgba(6, 182, 212, 0.35);
+            color: #22d3ee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        /* Three Simple Steps */
+        .steps-section {
+            padding: 88px 0 80px;
+            background: #0b1329;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            max-width: 980px;
+            margin: 0 auto;
+        }
+
+        .step-card {
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid #1e293b;
+            border-radius: 20px;
+            padding: 30px 28px;
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.3);
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .step-card:hover {
+            border-color: #334155;
+            transform: translateY(-2px);
+        }
+
+        .step-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .step-num {
+            font-size: 36px;
+            font-weight: 800;
+            line-height: 1;
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 50%, #6366f1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .step-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(59, 130, 246, 0.12);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            color: #60a5fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .step-card h3 {
+            font-size: 17.5px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #ffffff;
+        }
+
+        .step-card p {
+            font-size: 13.5px;
+            color: #cbd5e1;
+            line-height: 1.7;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            padding: 84px 0 92px;
+            background: #0a0f1d;
+            border-top: 1px solid #1e293b;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .faq-layout {
+            display: grid;
+            grid-template-columns: 0.75fr 1.25fr;
+            gap: 48px;
+            max-width: 1040px;
+            margin: 0 auto;
+            align-items: start;
+        }
+
+        .faq-left h2 {
+            font-size: 32px;
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 14px;
+            color: #ffffff;
+        }
+
+        .faq-left p {
+            font-size: 14px;
+            color: #94a3b8;
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        details.faq-item {
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid #1e293b;
+            border-radius: 14px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            transition: border-color 0.2s;
+        }
+
+        details.faq-item:hover,
+        details.faq-item[open] {
+            border-color: #334155;
+        }
+
+        details.faq-item summary {
+            list-style: none;
+            padding: 18px 22px;
+            font-size: 14.5px;
+            font-weight: 700;
+            color: #ffffff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        details.faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details.faq-item summary::after {
+            content: "⌄";
+            font-size: 18px;
+            color: #22d3ee;
+            transition: transform 0.2s;
+        }
+
+        details.faq-item[open] summary::after {
+            transform: rotate(180deg);
+        }
+
+        details.faq-item .faq-answer {
+            padding: 14px 22px 18px;
+            font-size: 13.5px;
+            color: #cbd5e1;
+            line-height: 1.75;
+            border-top: 1px solid #1e293b;
+        }
+
+        /* Visit CTA Banner */
+        .visit-section {
+            padding: 76px 0 88px;
+            background: #0b1329;
+        }
+
+        .visit-banner {
+            max-width: 980px;
+            margin: 0 auto;
+            border-radius: 24px;
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.45) 0%, rgba(30, 27, 75, 0.65) 50%, rgba(15, 23, 42, 0.95) 100%);
+            border: 1px solid #1e293b;
+            color: #ffffff;
+            padding: 48px 52px;
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 40px;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .visit-left h2 {
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            color: #ffffff;
+        }
+
+        .visit-left p {
+            font-size: 14.5px;
+            color: #cbd5e1;
+            line-height: 1.7;
+        }
+
+        .visit-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .visit-card {
+            background: rgba(17, 24, 39, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid #334155;
+            border-radius: 14px;
+            padding: 15px 18px;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .visit-card-icon {
+            color: #22d3ee;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .visit-card strong {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .visit-card span {
+            display: block;
+            font-size: 12.5px;
+            color: #94a3b8;
+        }
+
+        .visit-card a {
+            color: #67e8f9;
+            font-size: 12.5px;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .visit-card a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 960px) {
+            .hero-grid,
+            .campus-gallery,
+            .responsibilities-box,
+            .faq-layout,
+            .visit-banner {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .promise-grid,
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .visit-banner {
+                padding: 32px 24px;
+            }
+
+            .responsibilities-box {
+                padding: 28px 22px;
+            }
+        }
+    
+    /* Mobile viewport & overflow safety (preserves desktop layout >= 1024px) */
+    html, body {
+      max-width: 100vw;
+      overflow-x: hidden;
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    @media (max-width: 639px) {
+      .sa-container {
+        padding: 0 16px !important;
+      }
+      .sa-hero {
+        padding: 48px 0 56px !important;
+      }
+      .sa-hero p {
+        font-size: 14.5px !important;
+      }
+      .hero-stats {
+        padding: 18px 10px !important;
+      }
+      .stat-item {
+        padding: 0 4px !important;
+      }
+      .stat-item strong {
+        font-size: 18px !important;
+      }
+      .stat-item span {
+        font-size: 10px !important;
+      }
+      .services-section,
+      .promise-section,
+      .steps-section,
+      .faq-section,
+      .visit-section {
+        padding-top: 52px !important;
+        padding-bottom: 56px !important;
+      }
+      .gallery-main {
+        height: 240px !important;
+      }
+      .gallery-side {
+        height: auto !important;
+        grid-template-rows: 170px 170px !important;
+      }
+      .faq-left h2 {
+        font-size: 24px !important;
+      }
+      .visit-left h2 {
+        font-size: 22px !important;
+      }
+      .visit-banner {
+        padding: 24px 18px !important;
+        gap: 24px !important;
+      }
+      .responsibilities-box {
+        padding: 22px 16px !important;
+        gap: 20px !important;
+      }
+      .resp-left h3 {
+        font-size: 20px !important;
+      }
+      .step-card,
+      .service-card,
+      .promise-card {
+        padding: 20px 18px !important;
+      }
+      details.faq-item summary {
+        padding: 14px 16px !important;
+        font-size: 13.5px !important;
+      }
+      details.faq-item .faq-answer {
+        padding: 12px 16px 14px !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-cyan-500 selection:text-white">
+
+    <!-- HEADER NAVIGATION -->
+  <header class="bg-white sticky top-0 z-40 shadow-sm border-b border-slate-200/80">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-2">
+        
+        <!-- LOGO -->
+        <a href="index-ar.html" class="flex items-center gap-2 sm:gap-3 group shrink-0">
+          <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-tr from-cyan-500 via-blue-600 to-indigo-600 p-0.5 shadow-md group-hover:shadow-cyan-500/25 transition-all duration-300">
+            <div class="w-full h-full bg-slate-900 rounded-[10px] flex items-center justify-center">
+              <svg class="w-6 h-6 sm:w-7 sm:h-7" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="22" r="14" fill="url(#logoGradHead)" />
+                <path d="M50 48 L20 38 L20 76 L50 86 Z" fill="url(#logoGradLeft)" />
+                <path d="M50 48 L80 38 L80 76 L50 86 Z" fill="url(#logoGradRight)" />
+                <path d="M18 54 C12 54 10 66 18 68 C22 69 24 64 22 58 Z" fill="#00f5d4" />
+                <path d="M82 54 C88 54 90 66 82 68 C78 69 76 64 78 58 Z" fill="#00d2ff" />
+                <defs>
+                  <linearGradient id="logoGradHead" x1="36" y1="8" x2="64" y2="36" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#7b2cbf" />
+                    <stop offset="1" stop-color="#00d2ff" />
+                  </linearGradient>
+                  <linearGradient id="logoGradLeft" x1="20" y1="38" x2="50" y2="86" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#00f5d4" />
+                    <stop offset="1" stop-color="#1d4ed8" />
+                  </linearGradient>
+                  <linearGradient id="logoGradRight" x1="50" y1="48" x2="80" y2="76" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#1d4ed8" />
+                    <stop offset="1" stop-color="#7b2cbf" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+          </div>
+          <div class="flex flex-col">
+            <div dir="ltr" class="text-lg sm:text-xl font-extrabold tracking-tight flex items-center gap-1 font-['Inter']">
+              <span class="text-slate-900">JIC</span>
+              <span class="text-gradient-jic font-black">Portal</span>
+            </div>
+            <span class="text-[10px] sm:text-[11px] font-bold text-slate-500 -mt-0.5">دليل الطالب</span>
+          </div>
+        </a>
+
+        <!-- DESKTOP NAVIGATION MENU -->
+        <nav class="hidden lg:flex items-center gap-1 xl:gap-2">
+          <a href="index-ar.html" class="px-3.5 py-2 text-sm font-semibold text-slate-600 hover:text-blue-600 hover:bg-slate-50 rounded-lg transition-colors">الرئيسية</a>
+          <a href="Dep-ar.html" class="px-3.5 py-2 text-sm font-semibold text-slate-600 hover:text-blue-600 hover:bg-slate-50 rounded-lg transition-colors">الأقسام الأكاديمية</a>
+          <a href="history-ar.html" class="px-3.5 py-2 text-sm font-semibold text-slate-600 hover:text-blue-600 hover:bg-slate-50 rounded-lg transition-colors">تاريخ الكلية</a>
+          <a href="student-affairs-v2-ar.html" class="px-3.5 py-2 text-sm font-bold text-emerald-700 bg-emerald-50 rounded-lg border border-emerald-200/60">شؤون الطلاب</a>
+        </nav>
+
+        <!-- UTILITY AREA -->
+        <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+          <!-- Royal Commission Logo -->
+          <div class="flex items-center bg-slate-50 border border-slate-200/80 rounded-lg px-2 py-1.5 sm:px-6 sm:py-3">
+            <img src="rcjy.jpg" alt="الهيئة الملكية للجبيل وينبع" class="h-8 sm:h-12 w-auto object-contain">
+          </div>
+
+          <!-- English Switcher Button -->
+          <a href="student-affairs-v2.html" aria-label="English Version" class="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 py-1.5 sm:px-3.5 sm:py-2 text-xs sm:text-sm font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-600 hover:text-white border-2 border-emerald-500 rounded-lg shadow-sm transition-all duration-200 font-['Inter']">
+            <i data-lucide="globe" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+            <span>English</span>
+          </a>
+          
+          <!-- MOBILE MENU BUTTON -->
+          <button onclick="toggleMobileMenu()" aria-label="القائمة" class="lg:hidden p-1.5 sm:p-2 text-slate-600 hover:bg-slate-100 rounded-lg">
+            <i data-lucide="menu" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- MOBILE NAVIGATION PANEL -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-6 space-y-2">
+      <a href="index-ar.html" class="block px-3 py-2 rounded-md font-semibold text-slate-700 hover:bg-slate-50">الرئيسية</a>
+      <a href="Dep-ar.html" class="block px-3 py-2 rounded-md font-semibold text-slate-700 hover:bg-slate-50">الأقسام الأكاديمية</a>
+      <a href="history-ar.html" class="block px-3 py-2 rounded-md font-semibold text-slate-700 hover:bg-slate-50">تاريخ الكلية</a>
+      <a href="student-affairs-v2-ar.html" class="block px-3 py-2 rounded-md font-bold text-emerald-700 bg-emerald-50">شؤون الطلاب</a>
+    </div>
+  </header>
+
+    <!-- student affair content start -->
+    <main>
+        <!-- HERO SECTION -->
+        <section class="sa-hero">
+            <div class="hero-bg-photo"></div>
+            <div class="geo-shape geo-1"></div>
+            <div class="geo-shape geo-2"></div>
+            <div class="geo-shape geo-3"></div>
+            <div class="geo-shape geo-4"></div>
+
+            <div class="sa-container hero-grid">
+                <div>
+                    <div class="hero-eyebrow-ar">عمادة شؤون الطلاب</div>
+                    <h1>ندعم رحلتك الجامعية،<br><span>من اليوم الأول</span> حتى<br>التخرج.</h1>
+                    <p>تعتني شؤون الطلاب في كلية الجبيل الصناعية بكل ما يدعمك خارج قاعات المحاضرات: القبول والتسجيل، الإرشاد الطلابي، الأنشطة، المكافآت، وكافة الخدمات التي تحتاجها لتحقيق النجاح.</p>
+                    <div class="hero-actions">
+                        <a href="#services" class="btn-primary">استكشف الخدمات الطلابية ←</a>
+                        <a href="#faq" class="btn-outline">الأسئلة الشائعة</a>
+                    </div>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <strong>1989</strong>
+                        <span>سنة تأسيس الكلية</span>
+                    </div>
+                    <div class="stat-item">
+                        <strong>+2,500</strong>
+                        <span>طالب في الحرم الجامعي</span>
+                    </div>
+                    <div class="stat-item">
+                        <strong>6</strong>
+                        <span>أقسام أكاديمية</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES SECTION -->
+        <section id="services" class="services-section">
+            <div class="sa-container">
+                <div class="section-header">
+                    <div class="pill-tag">
+                        <span>الخدمات المتاحة</span>
+                    </div>
+                    <h2>مكتب واحد لجميع أنواع الدعم</h2>
+                    <p>كل ما تحتاجه خلال مسيرتك الدراسية، عمادة شؤون الطلاب هي وجهتك الأولى لخدمتك.</p>
+                </div>
+
+                <div class="services-grid">
+                    <!-- Card 1 -->
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
+                        </div>
+                        <h3>القبول والتسجيل</h3>
+                        <p>إجراءات القبول، تسجيل المقررات، الحذف والإضافة، تأجيل الفصل الدراسي، وتحديث سجلك الأكاديمي باستمرار.</p>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                        </div>
+                        <h3>التوجيه والإرشاد</h3>
+                        <p>دعم فردي وسري للتعامل مع الضغوط الدراسية والتحديات الشخصية ومساعدتك في اختيار المسار المناسب لتخصصك.</p>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M8.21 13.89L7 23l5-3 5 3-1.21-9.12"/></svg>
+                        </div>
+                        <h3>الأنشطة والأندية الطلابية</h3>
+                        <p>البرامج الرياضية والثقافية والتطوعية، والأندية الطلابية والمسابقات التي تنمّي مهاراتك خارج القاعة الدراسية.</p>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+                        </div>
+                        <h3>المكافآت الطلابية</h3>
+                        <p>متابعة صرف المكافأة الشهرية وتقديم الدعم للطلاب المستحقين الذين يحتاجون إلى مساعدة مالية أثناء دراستهم.</p>
+                    </div>
+
+                    <!-- Card 5 -->
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                        </div>
+                        <h3>الخطابات والوثائق الرسمية</h3>
+                        <p>إصدار خطابات التعريف، وشهادات الانتظام، والبطاقات الجامعية، وكافة الوثائق الرسمية التي تحتاجها.</p>
+                    </div>
+
+                    <!-- Card 6 -->
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        </div>
+                        <h3>الصحة والرفاه الطلابي</h3>
+                        <p>المساعدة في الوصول إلى الخدمات الطبية، واعتماد الأعذار الطبية للغياب، وتنظيم برامج التوعية الصحية.</p>
+                    </div>
+
+                    <!-- Card 7 -->
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                        </div>
+                        <h3>التدريب والتوظيف</h3>
+                        <p>التواصل مع الشركات الصناعية في الجبيل لتوفير فرص التدريب التعاوني، ومعارض التوظيف، وتأهيلك لوظيفتك الأولى.</p>
+                    </div>
+
+                    <!-- Card 8 -->
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="4" r="2"/><path d="M12 8v6l4 4M8 12h8"/></svg>
+                        </div>
+                        <h3>الطلاب من ذوي الاحتياجات الخاصة</h3>
+                        <p>توفير الترتيبات والتسهيلات العملية في القاعات الدراسية والاختبارات ومرافق الحرم الجامعي لضمان تكافؤ الفرص للجميع.</p>
+                    </div>
+                </div>
+
+                <!-- Jubail Industrial College Campus Photo Gallery -->
+                <div class="campus-gallery">
+                    <div class="gallery-main">
+                        <img
+                            src="C:\Users\USER\OneDrive\Pictures\jic-students-classroom.jpg"
+                            alt="طلاب مركز اللغة الإنجليزية في كلية الجبيل الصناعية"
+                        >
+                        <div class="gallery-main-caption">
+                            <strong>الطلاب أولاً</strong>
+                            <span>مركز اللغة الإنجليزية، كلية الجبيل الصناعية</span>
+                        </div>
+                    </div>
+                    <div class="gallery-side">
+                        <div class="gallery-item">
+                            <img
+                                src="C:\Users\USER\OneDrive\Pictures\jic-library-campus.jpg"
+                                alt="المكتبة ومركز مصادر التعلم في كلية الجبيل الصناعية"
+                            >
+                            <span class="gallery-pill">المكتبة ومصادر التعلم</span>
+                        </div>
+                        <div class="gallery-item">
+                            <img
+                                src="C:\Users\USER\OneDrive\Pictures\jic-english-center.jpg"
+                                alt="مبنى مركز اللغة الإنجليزية في كلية الجبيل الصناعية"
+                            >
+                            <span class="gallery-pill">مركز اللغة الإنجليزية</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STUDENT RIGHTS & COMMITMENTS SECTION -->
+        <section id="promise" class="promise-section">
+            <div class="sa-container">
+                <div class="section-header" style="position: relative; z-index: 2;">
+                    <div class="pill-tag indigo">
+                        <span>حقوق الطالب</span>
+                    </div>
+                    <h2>ما يتوقعه كل طالب</h2>
+                    <p>بصفتك جزءاً من مجتمع كلية الجبيل الصناعية، فهذه هي المعايير والحقوق الأساسية التي نلتزم بتقديمها لك في كل مرة.</p>
+                </div>
+
+                <div class="promise-grid">
+                    <div class="promise-card">
+                        <div class="promise-icon">
+                            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <h3>الاحترام والتقدير</h3>
+                        <p>يُستقبل كل طالب بكل ترحيب واهتمام، ويُستمع إليه بالكامل ويُعامل كشريك أساسي في العملية التعليمية.</p>
+                    </div>
+
+                    <div class="promise-card">
+                        <div class="promise-icon">
+                            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                        </div>
+                        <h3>السرية والخصوصية</h3>
+                        <p>جميع ما تشاركه مع المرشد الطلابي أو الأكاديمي يبقى في سرية تامة ولا يُستخدم إلا لمساعدتك.</p>
+                    </div>
+
+                    <div class="promise-card">
+                        <div class="promise-icon">
+                            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v18M3 7h18M6 7l-3 6h6l-3-6zm12 0l-3 6h6l-3-6z"/></svg>
+                        </div>
+                        <h3>العدالة للجميع</h3>
+                        <p>تُطبق الأنظمة واللوائح على الجميع بمساواة تامة، وتُوضّح القرارات بشفافية وفق لوائح الكلية.</p>
+                    </div>
+
+                    <div class="promise-card">
+                        <div class="promise-icon">
+                            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        </div>
+                        <h3>الحق في الاستماع والتظلم</h3>
+                        <p>يحق لك رفع شكوى أو التظلم من قرار أو طلب مراجعة درجة عبر إجراءات واضحة ومنظمة.</p>
+                    </div>
+
+                    <div class="promise-card">
+                        <div class="promise-icon">
+                            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        </div>
+                        <h3>سرعة الاستجابة</h3>
+                        <p>تُتابع جميع الطلبات بدقة ويتم إطلاعك أولاً بأول على مستجدات معاملتك.</p>
+                    </div>
+
+                    <div class="promise-card">
+                        <div class="promise-icon">
+                            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                        </div>
+                        <h3>حرم جامعي آمن</h3>
+                        <p>بيئة تعليمية آمنة ومحفزة خالية من أي مضايقات أو تمييز، تتيح لك التركيز على أهدافك الدراسية.</p>
+                    </div>
+                </div>
+
+                <!-- Student Responsibilities Card -->
+                <div class="responsibilities-box">
+                    <div class="resp-left">
+                        <span class="eyebrow">المسؤولية المشتركة</span>
+                        <h3>مسؤولياتك كطالب</h3>
+                        <p>بناء بيئة جامعية متميزة هو جهد مشترك، وإليك ما تتوقعه الكلية من طلابها في المقابل.</p>
+                    </div>
+
+                    <div class="resp-list">
+                        <div class="resp-item">
+                            <span class="resp-check">✓</span>
+                            <span>الالتزام بحضور المحاضرات والمختبرات بانتظام وفي الوقت المحدد</span>
+                        </div>
+                        <div class="resp-item">
+                            <span class="resp-check">✓</span>
+                            <span>احترام أعضاء هيئة التدريس والموظفين وزملائك الطلاب</span>
+                        </div>
+                        <div class="resp-item">
+                            <span class="resp-check">✓</span>
+                            <span>الالتزام بالزي الرسمي للكلية وأنظمة الحرم الجامعي</span>
+                        </div>
+                        <div class="resp-item">
+                            <span class="resp-check">✓</span>
+                            <span>تحديث بيانات التواصل وسجلاتك الشخصية باستمرار</span>
+                        </div>
+                        <div class="resp-item">
+                            <span class="resp-check">✓</span>
+                            <span>التحلي بالأمانة الأكاديمية في جميع الواجبات والاختبارات</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- THREE SIMPLE STEPS -->
+        <section class="steps-section">
+            <div class="sa-container">
+                <div class="section-header">
+                    <div class="pill-tag">
+                        <span>الحصول على المساعدة</span>
+                    </div>
+                    <h2>ثلاث خطوات بسيطة</h2>
+                </div>
+
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-top">
+                            <div class="step-num">01</div>
+                            <div class="step-icon">
+                                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                            </div>
+                        </div>
+                        <h3>زيارة المكتب</h3>
+                        <p>تفضل بزيارة مكتب شؤون الطلاب في الحرم الجامعي، أو استخدم البوابة الإلكترونية للطلاب للخدمات الرقمية.</p>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-top">
+                            <div class="step-num">02</div>
+                            <div class="step-icon">
+                                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h4"/></svg>
+                            </div>
+                        </div>
+                        <h3>تقديم طلبك</h3>
+                        <p>وضّح الخدمة التي تحتاجها مع إحضار بطاقتك الجامعية وأي مستندات داعمة لطلبك.</p>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-top">
+                            <div class="step-num">03</div>
+                            <div class="step-icon">
+                                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            </div>
+                        </div>
+                        <h3>متابعة الطلب</h3>
+                        <p>تتم مراجعة طلبك وإبلاغك بالنتيجة أو بالخطوات التالية المطلوبة لإتمام معاملتك.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ SECTION -->
+        <section id="faq" class="faq-section">
+            <div class="sa-container faq-layout">
+                <div class="faq-left">
+                    <div class="pill-tag indigo">
+                        <span>الأسئلة الشائعة</span>
+                    </div>
+                    <h2>أكثر الأسئلة التي يطرحها الطلاب</h2>
+                    <p>لم تجد إجابتك؟ تفضل بزيارة مكتب شؤون الطلاب وسيقوم فريق العمل بمساعدتك مباشرة.</p>
+                </div>
+
+                <div class="faq-list">
+                    <details class="faq-item">
+                        <summary>كيف يمكنني إضافة أو حذف مقرر دراسي؟</summary>
+                        <div class="faq-answer">يمكنك إضافة أو حذف المقررات عبر بوابة الطالب الإلكترونية خلال فترة الحذف والإضافة الرسمية في بداية الفصل الدراسي، أو مراجعة مكتب القبول والتسجيل بعد موافقة مرشدك الأكاديمي.</div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>ماذا يحدث إذا تجاوزت نسبة الغياب المسموح بها؟</summary>
+                        <div class="faq-answer">تجاوز نسبة الغياب المسموح بها دون عذر مقبول قد يؤدي إلى الحصول على تقدير محروم (DN) في المقرر. احرص دائماً على تقديم الأعذار الطبية أو الرسمية المعتمدة لشؤون الطلاب في الوقت المحدد.</div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>هل يمكنني تأجيل فصل دراسي؟</summary>
+                        <div class="faq-answer">نعم، يحق للطلاب المستوفين للشروط التقدم بطلب تأجيل الفصل الدراسي قبل الموعد النهائي المحدد في التقويم الأكاديمي عبر بوابة الطالب أو مكتب القبول والتسجيل.</div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>كيف أحصل على خطاب تعريف أو شهادة انتظام؟</summary>
+                        <div class="faq-answer">يمكنك طلب خطابات التعريف وشهادات الانتظام مباشرة من خلال بوابة الطالب الإلكترونية أو عبر مراجعة قسم الخطابات والوثائق في شؤون الطلاب مع إحضار بطاقتك الجامعية.</div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>متى تُصرف المكافأة الطلابية ومن هم المستحقون؟</summary>
+                        <div class="faq-answer">تُصرف المكافأة الشهرية في اليوم السابع والعشرين من كل شهر ميلادي للطلاب السعوديين المنتظمين المستوفين لشروط المعدل الأكاديمي والمواظبة.</div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>أشعر بضغط دراسي أو أواجه صعوبات، مع من يمكنني التحدث؟</summary>
+                        <div class="faq-answer">توفر وحدة التوجيه والإرشاد جلسات فردية وسرية تماماً مع مرشدين مختصين لمساعدتك في تجاوز الضغوط الدراسية أو التحديات الشخصية.</div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>كيف أنضم إلى نادٍ طلابي أو فريق رياضي؟</summary>
+                        <div class="faq-answer">قم بزيارة مكتب الأنشطة والأندية الطلابية في الحرم الجامعي أو سجّل خلال حملة التسجيل في الأندية التي تُقام في بداية كل فصل دراسي.</div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>كيف يمكنني تقديم شكوى أو التظلم من قرار؟</summary>
+                        <div class="faq-answer">يمكنك تقديم تظلم أو شكوى رسمية خطياً في مكتب شؤون الطلاب أو عبر بوابة الطالب الإلكترونية خلال الفترة الزمنية المحددة للتظلمات.</div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>فقدت بطاقتي الجامعية، ماذا أفعل؟</summary>
+                        <div class="faq-answer">أبلغ فوراً مكتب شؤون الطلاب عن فقدان البطاقة وتقدم بطلب إصدار بطاقة جامعية بدل فاقد.</div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- VISIT CTA BANNER -->
+        <section id="visit" class="visit-section">
+            <div class="sa-container">
+                <div class="visit-banner">
+                    <div class="visit-left">
+                        <h2>زيارة شؤون الطلاب</h2>
+                        <p>أبواب عمادة شؤون الطلاب مفتوحة لجميع طلاب كلية الجبيل الصناعية. تفضل بزيارتنا حاملاً بطاقتك الجامعية وسيسعد فريقنا بخدمتك وتوجيهك.</p>
+                    </div>
+
+                    <div class="visit-cards">
+                        <div class="visit-card">
+                            <div class="visit-card-icon">
+                                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            </div>
+                            <div>
+                                <strong>مكتب شؤون الطلاب</strong>
+                                <span>كلية الجبيل الصناعية، مدينة الجبيل الصناعية، المنطقة الشرقية</span>
+                            </div>
+                        </div>
+
+                        <div class="visit-card">
+                            <div class="visit-card-icon">
+                                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            </div>
+                            <div>
+                                <strong>أيام العمل</strong>
+                                <span>من الأحد إلى الخميس، خلال ساعات العمل الرسمية</span>
+                            </div>
+                        </div>
+
+                        <div class="visit-card">
+                            <div class="visit-card-icon">
+                                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                            </div>
+                            <div>
+                                <strong>الهيئة الملكية للجبيل وينبع</strong>
+                                <a href="https://www.rcjy.gov.sa" target="_blank" rel="noopener" dir="ltr">rcjy.gov.sa</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+      <!-- FOOTER -->
+  <footer class="bg-slate-950 text-slate-400 text-xs border-t border-slate-800 py-8 mt-12">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-right">
+      <div class="flex items-center gap-2">
+        <div class="w-6 h-6 rounded bg-blue-600 flex items-center justify-center text-white font-bold text-[10px] font-['Inter']">JIC</div>
+        <p>© 2026 بوابة JIC — دليل الطالب</p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-slate-400">
+        <a href="#" class="hover:text-cyan-400 transition-colors">سياسة الخصوصية</a>
+        <a href="#" class="hover:text-cyan-400 transition-colors">شروط الاستخدام</a>
+        <a href="#" class="hover:text-cyan-400 transition-colors">دليل الطالب الجامعي</a>
+      </div>
+    </div>
+  </footer>
+
+    <!-- Interactive Script -->
+    <script>
+        lucide.createIcons();
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>

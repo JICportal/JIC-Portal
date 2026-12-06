@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بوابة JIC — دليل الطالب</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            jic: {
+              navy: '#0b1b3d',
+              dark: '#070f26',
+              blue: '#1d4ed8',
+              sky: '#00d2ff',
+              teal: '#00f5d4',
+              purple: '#7b2cbf',
+              accent: '#059669',
+              lightBg: '#f4f7fc',
+              card: '#111827',
+              cardHover: '#1f2937',
+              cyan: '#06b6d4',
+              indigo: '#6366f1'
+            }
+          },
+          fontFamily: {
+            sans: ['Cairo', 'Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Google Fonts Cairo & Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    html, body {
+      max-width: 100vw;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    *, *:before, *:after {
+      box-sizing: border-box;
+    }
+    img, svg, video, canvas {
+      max-width: 100%;
+      height: auto;
+    }
+    .bg-gradient-jic {
+      background: linear-gradient(135deg, #0b1b3d 0%, #1e3a8a 50%, #00d2ff 100%);
+    }
+    .bg-gradient-hero {
+      background: linear-gradient(to left, rgba(11, 27, 61, 0.92), rgba(15, 42, 91, 0.82)), 
+                  url('https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    }
+    .text-gradient-jic {
+      background: linear-gradient(135deg, #00d2ff 0%, #00f5d4 50%, #7b2cbf 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .text-gradient-brand {
+      background: linear-gradient(135deg, #102a43 0%, #1d4ed8 60%, #00d2ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Fixed-size Map Stage & Pins (prevents shrinking when browser window shrinks) */
+    #mapScrollViewport {
+      width: 100%;
+      overflow: auto;
+      position: relative;
+      background-color: #020617;
+      direction: ltr;
+    }
+    #campusMapStage {
+      position: relative;
+      width: 680px !important;
+      height: 520px !important;
+      min-width: 680px !important;
+      min-height: 520px !important;
+      max-width: none !important;
+      max-height: none !important;
+      flex-shrink: 0;
+      margin: 0 auto;
+    }
+    #campusMapImg {
+      width: 680px !important;
+      height: 520px !important;
+      min-width: 680px !important;
+      min-height: 520px !important;
+      max-width: none !important;
+      max-height: none !important;
+      object-fit: cover;
+      display: block;
+    }
+    .map-pin-hotspot {
+      position: absolute;
+      transition: transform 0.25s ease-in-out, opacity 0.25s ease-in-out;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      z-index: 10;
+      direction: rtl;
+    }
+    .map-pin-hotspot:hover {
+      transform: scale(1.12);
+      z-index: 30;
+    }
+    .map-pin-hotspot .pin-badge {
+      font-size: 12px !important;
+      line-height: 16px !important;
+      padding: 4px 10px !important;
+      white-space: nowrap !important;
+    }
+    .map-pin-hotspot .pin-badge i {
+      font-size: 11px !important;
+    }
+    .map-pin-hotspot:hover .pin-badge {
+      background-color: #00f2fe;
+      color: #0b1329;
+      box-shadow: 0 0 15px rgba(0, 242, 254, 0.8);
+    }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    #mapScrollViewport::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    #mapScrollViewport::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+    #mapScrollViewport::-webkit-scrollbar-thumb:hover {
+      background: #06b6d4;
+    }
+
+    /* Custom vertical tab button for Arabic */
+    .vertical-tab {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+    }
+  
+    /* Mobile viewport & overflow safety (preserves desktop layout >= 1024px) */
+    html, body {
+      max-width: 100vw;
+      overflow-x: hidden;
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    @media (max-width: 639px) {
+      .sa-container {
+        padding: 0 16px !important;
+      }
+      .sa-hero {
+        padding: 48px 0 56px !important;
+      }
+      .sa-hero p {
+        font-size: 14.5px !important;
+      }
+      .hero-stats {
+        padding: 18px 10px !important;
+      }
+      .stat-item {
+        padding: 0 4px !important;
+      }
+      .stat-item strong {
+        font-size: 18px !important;
+      }
+      .stat-item span {
+        font-size: 10px !important;
+      }
+      .services-section,
+      .promise-section,
+      .steps-section,
+      .faq-section,
+      .visit-section {
+        padding-top: 52px !important;
+        padding-bottom: 56px !important;
+      }
+      .gallery-main {
+        height: 240px !important;
+      }
+      .gallery-side {
+        height: auto !important;
+        grid-template-rows: 170px 170px !important;
+      }
+      .faq-left h2 {
+        font-size: 24px !important;
+      }
+      .visit-left h2 {
+        font-size: 22px !important;
+      }
+      .visit-banner {
+        padding: 24px 18px !important;
+        gap: 24px !important;
+      }
+      .responsibilities-box {
+        padding: 22px 16px !important;
+        gap: 20px !important;
+      }
+      .resp-left h3 {
+        font-size: 20px !important;
+      }
+      .step-card,
+      .service-card,
+      .promise-card {
+        padding: 20px 18px !important;
+      }
+      details.faq-item summary {
+        padding: 14px 16px !important;
+        font-size: 13.5px !important;
+      }
+      details.faq-item .faq-answer {
+        padding: 12px 16px 14px !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-800">
+
+    <!-- HEADER NAVIGATION -->
+  <header class="bg-white sticky top-0 z-40 shadow-sm border-b border-slate-200/80">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-2">
+        
+        <!-- LOGO -->
+        <a href="index-ar.html" class="flex items-center gap-2 sm:gap-3 group shrink-0">
+          <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-tr from-cyan-500 via-blue-600 to-indigo-600 p-0.5 shadow-md group-hover:shadow-cyan-500/25 transition-all duration-300">
+            <div class="w-full h-full bg-slate-900 rounded-[10px] flex items-center justify-center">
+              <svg class="w-6 h-6 sm:w-7 sm:h-7" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="22" r="14" fill="url(#logoGradHead)" />
+                <path d="M50 48 L20 38 L20 76 L50 86 Z" fill="url(#logoGradLeft)" />
+                <path d="M50 48 L80 38 L80 76 L50 86 Z" fill="url(#logoGradRight)" />
+                <path d="M18 54 C12 54 10 66 18 68 C22 69 24 64 22 58 Z" fill="#00f5d4" />
+                <path d="M82 54 C88 54 90 66 82 68 C78 69 76 64 78 58 Z" fill="#00d2ff" />
+                <defs>
+                  <linearGradient id="logoGradHead" x1="36" y1="8" x2="64" y2="36" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#7b2cbf" />
+                    <stop offset="1" stop-color="#00d2ff" />
+                  </linearGradient>
+                  <linearGradient id="logoGradLeft" x1="20" y1="38" x2="50" y2="86" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#00f5d4" />
+                    <stop offset="1" stop-color="#1d4ed8" />
+                  </linearGradient>
+                  <linearGradient id="logoGradRight" x1="50" y1="48" x2="80" y2="76" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#1d4ed8" />
+                    <stop offset="1" stop-color="#7b2cbf" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+          </div>
+          <div class="flex flex-col">
+            <div dir="ltr" class="text-lg sm:text-xl font-extrabold tracking-tight flex items-center gap-1 font-['Inter']">
+              <span class="text-slate-900">JIC</span>
+              <span class="text-gradient-jic font-black">Portal</span>
+            </div>
+            <span class="text-[10px] sm:text-[11px] font-bold text-slate-500 -mt-0.5">دليل الطالب</span>
+          </div>
+        </a>
+
+        <!-- DESKTOP NAVIGATION MENU -->
+        <nav class="hidden lg:flex items-center gap-1 xl:gap-2">
+          <a href="index-ar.html" class="px-3.5 py-2 text-sm font-bold text-emerald-700 bg-emerald-50 rounded-lg border border-emerald-200/60">الرئيسية</a>
+          <a href="Dep-ar.html" class="px-3.5 py-2 text-sm font-semibold text-slate-600 hover:text-blue-600 hover:bg-slate-50 rounded-lg transition-colors">الأقسام الأكاديمية</a>
+          <a href="history-ar.html" class="px-3.5 py-2 text-sm font-semibold text-slate-600 hover:text-blue-600 hover:bg-slate-50 rounded-lg transition-colors">تاريخ الكلية</a>
+          <a href="student-affairs-v2-ar.html" class="px-3.5 py-2 text-sm font-semibold text-slate-600 hover:text-blue-600 hover:bg-slate-50 rounded-lg transition-colors">شؤون الطلاب</a>
+        </nav>
+
+        <!-- UTILITY AREA -->
+        <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+          <!-- Royal Commission Logo -->
+          <div class="flex items-center bg-slate-50 border border-slate-200/80 rounded-lg px-2 py-1.5 sm:px-6 sm:py-3">
+            <img src="rcjy.jpg" alt="الهيئة الملكية للجبيل وينبع" class="h-8 sm:h-12 w-auto object-contain">
+          </div>
+
+          <!-- English Switcher Button -->
+          <a href="index.html" aria-label="English Version" class="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 py-1.5 sm:px-3.5 sm:py-2 text-xs sm:text-sm font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-600 hover:text-white border-2 border-emerald-500 rounded-lg shadow-sm transition-all duration-200 font-['Inter']">
+            <i data-lucide="globe" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+            <span>English</span>
+          </a>
+          
+          <!-- MOBILE MENU BUTTON -->
+          <button onclick="toggleMobileMenu()" aria-label="القائمة" class="lg:hidden p-1.5 sm:p-2 text-slate-600 hover:bg-slate-100 rounded-lg">
+            <i data-lucide="menu" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- MOBILE NAVIGATION PANEL -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-6 space-y-2">
+      <a href="index-ar.html" class="block px-3 py-2 rounded-md font-bold text-emerald-700 bg-emerald-50">الرئيسية</a>
+      <a href="Dep-ar.html" class="block px-3 py-2 rounded-md font-semibold text-slate-700 hover:bg-slate-50">الأقسام الأكاديمية</a>
+      <a href="history-ar.html" class="block px-3 py-2 rounded-md font-semibold text-slate-700 hover:bg-slate-50">تاريخ الكلية</a>
+      <a href="student-affairs-v2-ar.html" class="block px-3 py-2 rounded-md font-semibold text-slate-700 hover:bg-slate-50">شؤون الطلاب</a>
+    </div>
+  </header>
+
+  <!-- MAIN HERO BANNER -->
+  <section id="home" class="bg-gradient-hero text-white relative overflow-hidden py-14 lg:py-20 shadow-inner">
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-cyan-500/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Main Title Content -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs font-semibold backdrop-blur-md">
+          </div>
+          
+          <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
+            كلية الجبيل الصناعية <br/>
+            <span class="text-gradient-jic">بوابة المعرفة الطلابية</span>
+          </h1>
+
+          <p class="text-slate-200 text-base sm:text-lg max-w-2xl font-normal leading-relaxed">
+            كل ما يحتاج طالب كلية الجبيل الصناعية إلى معرفته. بوابة JIC هي دليل إلكتروني مبسط يساعد الطلاب المستجدين والراغبين في الالتحاق بالكلية على الوصول إلى مصادر عملية تمنحهم معرفة شاملة بكلية الجبيل الصناعية.
+          </p>
+        </div>
+
+        <!-- Featured Highlights Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-gradient-to-b from-slate-900/90 to-slate-950/95 backdrop-blur-xl border border-slate-700/60 rounded-2xl p-6 sm:p-7 shadow-2xl relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-32 h-32 bg-cyan-500/10 rounded-full blur-2xl pointer-events-none"></div>
+
+            <div class="flex items-center justify-between pb-4 border-b border-slate-800 mb-5">
+              <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                <i data-lucide="shield-check" class="w-5 h-5 text-cyan-400"></i>
+                توفر لك هذه البوابة:
+              </h3>
+              <span class="text-xs font-bold bg-cyan-950 text-cyan-400 px-2.5 py-1 rounded border border-cyan-800">5 أقسام رئيسية</span>
+            </div>
+
+            <ul class="space-y-3.5 text-sm text-slate-300">
+              <li class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-800/50 transition-colors">
+                <div class="p-1 rounded bg-emerald-500/20 text-emerald-400 mt-0.5">
+                  <i data-lucide="check" class="w-4 h-4"></i>
+                </div>
+                <span>نظرة عامة على <strong>إرث كلية الجبيل الصناعية وجانبها التاريخي</strong>.</span>
+              </li>
+              <li class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-800/50 transition-colors">
+                <div class="p-1 rounded bg-emerald-500/20 text-emerald-400 mt-0.5">
+                  <i data-lucide="check" class="w-4 h-4"></i>
+                </div>
+                <span>دليل إرشادي متكامل حول <strong>أقسام الكلية ومرافقها</strong>.</span>
+              </li>
+              <li class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-800/50 transition-colors">
+                <div class="p-1 rounded bg-emerald-500/20 text-emerald-400 mt-0.5">
+                  <i data-lucide="check" class="w-4 h-4"></i>
+                </div>
+                <span>معرفة أساسية بـ <strong>الهيكل الإداري ومسؤولي الكلية</strong>.</span>
+              </li>
+            
+              <li class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-slate-800/50 transition-colors">
+                <div class="p-1 rounded bg-emerald-500/20 text-emerald-400 mt-0.5">
+                  <i data-lucide="check" class="w-4 h-4"></i>
+                </div>
+                <span>مستودع متكامل لجميع <strong>المواقع الرسمية المعتمدة في كلية الجبيل الصناعية</strong>.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- STICKY SIDEBAR CALENDAR TAB -->
+  <div class="fixed left-0 top-1/2 -translate-y-1/2 z-30 flex items-center">
+    <button onclick="toggleModal('calendarDrawer')" class="bg-slate-900 text-white hover:bg-blue-700 px-2.5 py-4 rounded-r-xl shadow-xl flex items-center gap-2 text-xs font-bold transition-all duration-300 border-r border-t border-b border-slate-700 group">
+      <i data-lucide="calendar" class="w-4 h-4 text-cyan-400 group-hover:scale-110 transition-transform"></i>
+      <span class="vertical-tab">التقويم الأكاديمي</span>
+    </button>
+  </div>
+
+  <!-- MAIN BODY SECTION -->
+  <main class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full flex-grow space-y-10">
+    
+    <!-- Section Title & Filter Bar -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-5">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight flex items-center gap-3">
+          <i class="fa-solid fa-map-location-dot text-blue-600"></i>
+          مستكشف الحرم الجامعي التفاعلي
+        </h2>
+        <p class="text-slate-500 text-sm mt-1">مرّر المؤشر أو انقر على أي مبنى أو منطقة في الخريطة لعرض التفاصيل الأكاديمية والمرافق المتوفرة.</p>
+      </div>
+      
+      <!-- Quick Filter Pills -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <button onclick="filterCategory('all')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-cyan-500/15 text-cyan-800 border border-cyan-500/40 hover:bg-cyan-500/25 transition">جميع المباني</button>
+        <button onclick="filterCategory('academic')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-slate-200 border border-slate-700 hover:border-cyan-500 transition">الأكاديمية</button>
+        <button onclick="filterCategory('facility')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-slate-200 border border-slate-700 hover:border-cyan-500 transition">المرافق والخدمات</button>
+        <button onclick="filterCategory('housing')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-slate-200 border border-slate-700 hover:border-cyan-500 transition">سكن الطلاب</button>
+      </div>
+    </div>
+
+    <!-- EXPANDED GRID LAYOUT (Navigator [3 cols] + Fixed-Size Map [6 cols] + Balanced Dynamic Card [3 cols]) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      
+      <!-- COLUMN 1: SIDEBAR NAVIGATION MENU (3 Cols, Full Height) -->
+      <aside class="lg:col-span-3 flex flex-col">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden flex-1 flex flex-col justify-between h-full">
+          <div>
+            <div class="bg-gradient-to-l from-slate-900 to-blue-950 p-4 text-white flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg bg-emerald-500/20 flex items-center justify-center text-emerald-400">
+                <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h2 class="font-bold text-sm tracking-wide">التنقل في البوابة</h2>
+                <p class="text-[11px] text-slate-300">قائمة الوصول السريع</p>
+              </div>
+            </div>
+
+            <nav class="p-3 space-y-1.5 text-sm font-medium text-slate-700">
+              <a href="history.html" class="flex items-center justify-between p-3 rounded-xl bg-emerald-50 text-emerald-800 font-bold border-r-4 border-emerald-500">
+                <span class="flex items-center gap-2.5">
+                  <i data-lucide="home" class="w-4 h-4 text-emerald-600"></i>
+                  تاريخ الكلية
+                </span>
+                <i data-lucide="chevron-left" class="w-4 h-4 text-emerald-500"></i>
+              </a>
+
+              <a href="Dep.html" class="flex items-center justify-between p-3 rounded-xl hover:bg-slate-50 hover:text-blue-600 transition-colors group">
+                <span class="flex items-center gap-2.5">
+                  <i data-lucide="building-2" class="w-4 h-4 text-slate-400 group-hover:text-blue-600"></i>
+                  أقسام الكلية
+                </span>
+                <i data-lucide="chevron-left" class="w-4 h-4 text-slate-400 group-hover:text-blue-600"></i>
+              </a>
+
+              <a href="student-affairs-v2.html" class="flex items-center justify-between p-3 rounded-xl hover:bg-slate-50 hover:text-blue-600 transition-colors group">
+                <span class="flex items-center gap-2.5">
+                  <i data-lucide="graduation-cap" class="w-4 h-4 text-slate-400 group-hover:text-blue-600"></i>
+                  عن شؤون الطلاب
+                </span>
+                <i data-lucide="chevron-left" class="w-4 h-4 text-slate-400 group-hover:text-blue-600"></i>
+              </a>
+            </nav>
+          </div>
+
+          <!-- Quick Help Widget in Sidebar -->
+          <div class="m-3 p-4 bg-slate-900 rounded-xl text-white text-xs space-y-2">
+            <div class="flex items-center gap-2 text-cyan-400 font-bold">
+              <i data-lucide="help-circle" class="w-4 h-4"></i>
+              <span>هل تحتاج إلى مساعدة سريعة؟</span>
+            </div>
+            <p class="text-slate-300 leading-relaxed">تواصل مباشرة مع فريق تطوير مشروع التخرج.</p>
+            <button onclick="toggleModal('teamModal')" class="w-full py-2.5 bg-gradient-to-l from-cyan-500 to-blue-600 text-white font-bold rounded-lg text-center mt-2 hover:opacity-90 transition-opacity">
+              عرض فريق المشروع
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- COLUMN 2: FIXED-SIZE INTERACTIVE MAP WRAPPER -->
+      <div id="media" class="lg:col-span-6 min-w-0 bg-slate-900/95 rounded-2xl border border-slate-800 overflow-hidden shadow-2xl flex flex-col h-full min-h-[564px]">
+        <!-- Instruction Header Bar -->
+        <div class="px-4 py-3 bg-slate-800/90 border-b border-slate-700/60 flex items-center justify-between text-xs text-slate-300 shrink-0">
+          <span class="flex items-center gap-2">
+            <i class="fa-solid fa-hand-pointer text-cyan-400 animate-pulse"></i> 
+            مرّر المؤشر  الدبابيس لعرض التفاصيل
+          </span>
+          <span class="text-slate-400 text-[11px] flex items-center gap-1.5"><i class="fa-solid fa-building text-slate-400"></i> خريطة حرم كلية الجبيل الصناعية</span>
+        </div>
+
+        <!-- Scrollable Map Viewport so fixed-size map & pins never shrink on smaller screens -->
+        <div id="mapScrollViewport" class="flex-1 bg-slate-950 flex items-center">
+          <!-- Fixed-Dimensions Map Stage -->
+          <div id="campusMapStage">
+            <!-- Base Campus Image (Fixed Dimensions) -->
+            <img id="campusMapImg" src="JIC Portal Map.jpg" alt="خريطة كلية الجبيل الصناعية" class="transition-opacity duration-300">
+
+            <!-- Hotspot 1: Admin & Main Building -->
+            <div class="map-pin-hotspot" style="top: 76%; left: 25%;" onclick="showBuildingDetails('admin')" onmouseenter="previewBuilding('admin')">
+              <div class="pin-badge rounded-full bg-slate-900/90 text-cyan-400 border border-cyan-500/60 font-bold shadow-lg flex items-center gap-1.5">
+                <i class="fa-solid fa-landmark"></i> الإدارة
+              </div>
+            </div>
+
+            <!-- Hotspot 2: English Language Center (ELC) -->
+            <div class="map-pin-hotspot" style="top: 22%; left: 28%;" onclick="showBuildingDetails('elc')" onmouseenter="previewBuilding('elc')">
+              <div class="pin-badge rounded-full bg-slate-900/90 text-cyan-400 border border-cyan-500/60 font-bold shadow-lg flex items-center gap-1.5">
+                <i class="fa-solid fa-book-open"></i> اللغة الإنجليزية
+              </div>
+            </div>
+
+            <!-- Hotspot 3: Mechanical Engineering (MMET - Wings 2,3,4) -->
+            <div class="map-pin-hotspot" style="top: 50%; left: 19%;" onclick="showBuildingDetails('mmet')" onmouseenter="previewBuilding('mmet')">
+              <div class="pin-badge rounded-full bg-slate-900/90 text-amber-400 border border-amber-500/60 font-bold shadow-lg flex items-center gap-1.5">
+                <i class="fa-solid fa-gears"></i> الميكانيكا (MMET)
+              </div>
+            </div>
+
+            <!-- Hotspot 4: Chemical Engineering (CHET) -->
+            <div class="map-pin-hotspot" style="top: 15%; left: 36%;" onclick="showBuildingDetails('chet')" onmouseenter="previewBuilding('chet')">
+              <div class="pin-badge rounded-full bg-slate-900/90 text-rose-400 border border-rose-500/60 font-bold shadow-lg flex items-center gap-1.5">
+                <i class="fa-solid fa-flask"></i> الكيمياء (CHE)
+              </div>
+            </div>
+
+            <!-- Hotspot 5: Electrical Engineering (ELET) -->
+            <div class="map-pin-hotspot" style="top: 22%; left: 42%;" onclick="showBuildingDetails('elet')" onmouseenter="previewBuilding('elet')">
+              <div class="pin-badge rounded-full bg-slate-900/90 text-purple-400 border border-purple-500/60 font-bold shadow-lg flex items-center gap-1.5">
+                <i class="fa-solid fa-bolt"></i> الكهرباء (ELET)
+              </div>
+            </div>
+
+            <!-- Hotspot 6: Management & IT (MIT) -->
+            <div class="map-pin-hotspot" style="top: 33%; left: 41%;" onclick="showBuildingDetails('mit')" onmouseenter="previewBuilding('mit')">
+              <div class="pin-badge rounded-full bg-slate-900/90 text-emerald-400 border border-emerald-500/60 font-bold shadow-lg flex items-center gap-1.5">
+                <i class="fa-solid fa-laptop-code"></i> الإدارة وتقنية المعلومات
+              </div>
+            </div>
+
+            <!-- Hotspot 7: Multi-Purpose Hall & Gym -->
+            <div class="map-pin-hotspot" style="top: 31%; left: 11%;" onclick="showBuildingDetails('gym')" onmouseenter="previewBuilding('gym')">
+              <div class="pin-badge rounded-full bg-slate-900/90 text-blue-400 border border-blue-500/60 font-bold shadow-lg flex items-center gap-1.5">
+                <i class="fa-solid fa-dumbbell"></i> الصالة الرياضية
+              </div>
+            </div>
+
+            <!-- Hotspot 8: Student Accommodation / Housing -->
+            <div class="map-pin-hotspot" style="top: 53%; left: 44%;" onclick="showBuildingDetails('dorms')" onmouseenter="previewBuilding('dorms')">
+              <div class="pin-badge rounded-full bg-slate-900/90 text-yellow-400 border border-yellow-500/60 font-bold shadow-lg flex items-center gap-1.5">
+                <i class="fa-solid fa-hotel"></i> سكن الطلاب
+              </div>
+            </div>
+
+            <!-- Hotspot 9: Training Center -->
+            <div class="map-pin-hotspot" style="top: 82%; left: 6%;" onclick="showBuildingDetails('training')" onmouseenter="previewBuilding('training')">
+              <div class="pin-badge rounded-full bg-slate-900/90 text-violet-400 border border-violet-500/60 font-bold shadow-lg flex items-center gap-1.5">
+                <i class="fa-solid fa-chalkboard-user"></i> مركز التدريب
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLUMN 3: BALANCED DETAIL CARD WITH PHOTO SCROLLER (3 Cols, Full Height) -->
+      <div class="lg:col-span-3 flex flex-col gap-3 h-full justify-between">
+
+
+        <!-- Dynamic Building Detail Card -->
+        <div id="detailCard" class="bg-slate-900/95 rounded-2xl border border-slate-800 p-4 flex-1 flex flex-col justify-between shadow-xl transition-all duration-300 h-full">
+          <div>
+            <!-- Header / Category Badge -->
+            <div class="flex items-center justify-between mb-3">
+              <span id="cardCategory" class="px-2.5 py-1 rounded-md text-[10px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+                الإدارة والقيادة
+              </span>
+              <span id="cardWing" class="text-[10px] text-slate-400">القطاع الأوسط</span>
+            </div>
+
+            <!-- Building Name & Icon -->
+            <div class="flex items-start gap-3 mb-3">
+              <div id="cardIconBg" class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-white text-base shrink-0 shadow-md">
+                <i id="cardIcon" class="fa-solid fa-landmark"></i>
+              </div>
+              <div>
+                <h2 id="cardTitle" class="text-base font-bold text-white leading-tight">مبنى الإدارة ومصادر الإعلام</h2>
+                <p id="cardSubtitle" class="text-[11px] text-slate-400 mt-0.5">مبنى الإدارة + المسرح + مركز الكتب والطباعة</p>
+              </div>
+            </div>
+
+            <!-- PHOTO SCROLLING GALLERY SPACE -->
+            <div class="relative rounded-xl overflow-hidden bg-slate-950 border border-slate-800 h-36 mb-3 group">
+              <img id="cardPhoto" src="admin-1.jpg" alt="معاينة صور المبنى" class="w-full h-full object-cover transition-all duration-300">
+              
+              <!-- Previous Photo Button (Right side in RTL) -->
+              <button type="button" onclick="prevBuildingPhoto()" aria-label="الصورة السابقة" class="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-slate-900/80 hover:bg-cyan-500 text-white hover:text-slate-950 flex items-center justify-center transition shadow-md">
+                <i class="fa-solid fa-chevron-right text-[10px]"></i>
+              </button>
+
+              <!-- Next Photo Button (Left side in RTL) -->
+              <button type="button" onclick="nextBuildingPhoto()" aria-label="الصورة التالية" class="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-slate-900/80 hover:bg-cyan-500 text-white hover:text-slate-950 flex items-center justify-center transition shadow-md">
+                <i class="fa-solid fa-chevron-left text-[10px]"></i>
+              </button>
+
+              <!-- Photo Counter & Dots Bar -->
+              <div class="absolute bottom-2 inset-x-2 flex items-center justify-between bg-slate-950/75 backdrop-blur-sm px-2 py-0.5 rounded-lg border border-slate-800/80">
+                <span id="photoCounter" class="text-[10px] text-slate-300">صورة 1 / 3</span>
+                <div id="photoDots" class="flex items-center gap-1"></div>
+              </div>
+            </div>
+
+            <!-- Description & Key Information (Compact Layout) -->
+            <div class="space-y-2.5">
+              <div>
+                <h3 class="text-[11px] font-bold text-slate-400 mb-0.5">نظرة عامة والخدمات</h3>
+                <p id="cardDescription" class="text-xs text-slate-300 leading-relaxed max-h-[84px] overflow-y-auto">
+                  يضم إدارة الكلية، والمسرح الرئيسي، وشؤون التعليم والتدريب (جناح 1)، وقسم الدراسات العامة (جناح 6)، ومركز مصادر الإعلام.
+                </p>
+              </div>
+
+              <!-- Facilities List -->
+              <div>
+                <h3 class="text-[11px] font-bold text-slate-400 mb-1">أبرز المرافق</h3>
+                <ul id="cardFacilities" class="space-y-0.5 text-[11px] text-slate-300">
+                  <li class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-cyan-400 text-[10px]"></i> المسرح الرئيسي للكلية</li>
+                  <li class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-cyan-400 text-[10px]"></i> وكالة شؤون التعليم والتدريب (جناح 1)</li>
+                  <li class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-cyan-400 text-[10px]"></i> مركز توزيع الكتب والطباعة</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Action Bar -->
+          <div class="pt-3 border-t border-slate-800/80 mt-3 flex items-center justify-between shrink-0">
+            <span id="cardZone" class="text-[10px] text-slate-400"><i class="fa-solid fa-location-dot text-cyan-400 ml-1"></i> القطاع الأوسط</span>
+            <button onclick="getDirections()" class="px-3 py-1.5 rounded-lg bg-gradient-to-l from-cyan-500 to-blue-600 text-white font-bold text-[10px] hover:shadow-lg hover:shadow-cyan-500/20 transition flex items-center gap-1">
+              <i class="fa-solid fa-route"></i> تحديد الموقع
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- GUIDANCE CARDS SECTION -->
+    <div id="guides" class="space-y-6 pt-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <h3 class="text-2xl font-bold text-slate-900">أقسام الإرشاد الطلابي</h3>
+          <p class="text-sm text-slate-500 mt-1">ينقسم الدليل الإرشادي إلى أقسام أساسية وقواعد معرفية رئيسية تخدم الطالب.</p>
+        </div>
+        <span class="text-xs text-slate-400">المصدر: السجلات الرسمية لكلية الجبيل الصناعية</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Card 1 -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow group flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+              📚
+            </div>
+            <span class="text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full">الكتب الإلكترونية</span>
+            <h4 class="text-base font-bold text-slate-900 mt-3 leading-snug">مكتبة إلكترونية محدّثة تضم الكتب الدراسية لجميع التخصصات، بما في ذلك مصادر المعرفة لكلية الجبيل الصناعية ومعهد الجبيل التقني</h4>
+          </div>
+          <a href="https://drive.google.com/drive/folders/1st5-xfcmc1CMZtErJf-M7d1XnfYFFgd4" class="mt-5 inline-flex items-center justify-between w-full px-4 py-3 rounded-xl bg-slate-50 hover:bg-blue-50 text-slate-900 hover:text-blue-700 font-bold text-sm border border-slate-200/80 transition-colors">
+            <span>الانتقال إلى المنصة</span>
+            <span class="inline-block rotate-180">➤</span>
+          </a>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow group flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-cyan-100 text-cyan-600 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+              💻
+            </div>
+            <span class="text-xs font-bold text-cyan-600 bg-cyan-50 px-2.5 py-1 rounded-full">البوابة التعليمية (EduGate)</span>
+            <h4 class="text-base font-bold text-slate-900 mt-3 leading-snug">الموقع الرسمي المعتمد من كلية الجبيل الصناعية والذي يضم جميع المعلومات والخدمات الأكاديمية التي يحتاجها الطلاب</h4>
+          </div>
+          <a href="https://edugate.rcjy.edu.sa/jyup/init" class="mt-5 inline-flex items-center justify-between w-full px-4 py-3 rounded-xl bg-slate-50 hover:bg-cyan-50 text-slate-900 hover:text-cyan-700 font-bold text-sm border border-slate-200/80 transition-colors">
+            <span>الانتقال إلى المنصة</span>
+            <span class="inline-block rotate-180">➤</span>
+          </a>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow group flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+              👩🏻‍💻
+            </div>
+            <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">نظام البلاك بورد (Blackboard)</span>
+            <h4 class="text-base font-bold text-slate-900 mt-3 leading-snug">المنصة الرقمية التي تتيح للطلاب وأعضاء هيئة التدريس الوصول إلى المواد الدراسية، وتسليم الواجبات، ومتابعة الدرجات</h4>
+          </div>
+          <a href="https://jic.blackboard.com/webapps/login/" class="mt-5 inline-flex items-center justify-between w-full px-4 py-3 rounded-xl bg-slate-50 hover:bg-emerald-50 text-slate-900 hover:text-emerald-700 font-bold text-sm border border-slate-200/80 transition-colors">
+            <span>الانتقال إلى المنصة</span>
+            <span class="inline-block rotate-180">➤</span>
+          </a>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow group flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+              🌐
+            </div>
+            <span class="text-xs font-bold text-purple-600 bg-purple-50 px-2.5 py-1 rounded-full">مجتمع طلاب الكلية</span>
+            <h4 class="text-base font-bold text-slate-900 mt-3 leading-snug">القناة الرسمية التي يتواصل من خلالها مئات الطلاب لتبادل المصادر الدراسية وطرح الاستفسارات</h4>
+          </div>
+          <a href="https://t.me/JIC1978" class="mt-5 inline-flex items-center justify-between w-full px-4 py-3 rounded-xl bg-slate-50 hover:bg-purple-50 text-slate-900 hover:text-purple-700 font-bold text-sm border border-slate-200/80 transition-colors">
+            <span>الانتقال إلى المنصة</span>
+            <span class="inline-block rotate-180">➤</span>
+          </a>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow group flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+              🌍
+            </div>
+            <span class="text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full">الموقع الرسمي للهيئة الملكية</span>
+            <h4 class="text-base font-bold text-slate-900 mt-3 leading-snug">الموقع الرسمي للهيئة الملكية للجبيل</h4>
+          </div>
+          <a href="https://www.rcjy.gov.sa/ar/" class="mt-5 inline-flex items-center justify-between w-full px-4 py-3 rounded-xl bg-slate-50 hover:bg-blue-50 text-slate-900 hover:text-blue-700 font-bold text-sm border border-slate-200/80 transition-colors">
+            <span>الانتقال إلى المنصة</span>
+            <span class="inline-block rotate-180">➤</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEAM & GRADUATION PROJECT CREDITS -->
+    <div id="about" class="bg-gradient-to-bl from-slate-900 via-slate-950 to-blue-950 text-white rounded-2xl p-7 sm:p-9 shadow-xl relative overflow-hidden">
+      <div class="absolute top-0 left-0 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 space-y-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-400/10 border border-cyan-400/20 text-cyan-300 text-xs font-semibold">
+          <i data-lucide="users" class="w-3.5 h-3.5"></i> فريق مشروع التخرج
+        </div>
+
+        <h3 class="text-2xl sm:text-3xl font-extrabold text-white">صُمّم بأيدي طلاب الكلية، لخدمة المعرفة الطلابية</h3>
+        <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+          نحن فريق مكوّن من أربعة طلاب ضمن مشروع التخرج. هدفنا هو تحويل البحث الشامل إلى معلومات واضحة ومفيدة يسهل على جميع طلاب الكلية الاستفادة منها بكل سلاسة.
+        </p>
+
+        <div class="pt-4 border-t border-slate-800">
+          <p class="text-xs text-slate-400 font-semibold mb-3">تم تطوير المشروع بواسطة:</p>
+          
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="bg-slate-800/60 border border-slate-700/60 p-3 rounded-xl flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-bold text-xs font-['Inter']">YA</div>
+              <span class="text-xs font-bold text-slate-200">يوسف المولد</span>
+            </div>
+
+            <div class="bg-slate-800/60 border border-slate-700/60 p-3 rounded-xl flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-xs font-['Inter']">AF</div>
+              <span class="text-xs font-bold text-slate-200">عبدالله فلاتة</span>
+            </div>
+
+            <div class="bg-slate-800/60 border border-slate-700/60 p-3 rounded-xl flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-lg bg-purple-500/20 text-purple-400 flex items-center justify-center font-bold text-xs font-['Inter']">OS</div>
+              <span class="text-xs font-bold text-slate-200">أسامة الرسي</span>
+            </div>
+
+            <div class="bg-slate-800/60 border border-slate-700/60 p-3 rounded-xl flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center font-bold text-xs font-['Inter']">OF</div>
+              <span class="text-xs font-bold text-slate-200">عمر القحطاني</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+    <!-- FOOTER -->
+  <footer class="bg-slate-950 text-slate-400 text-xs border-t border-slate-800 py-8 mt-12">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-right">
+      <div class="flex items-center gap-2">
+        <div class="w-6 h-6 rounded bg-blue-600 flex items-center justify-center text-white font-bold text-[10px] font-['Inter']">JIC</div>
+        <p>© 2026 بوابة JIC — دليل الطالب</p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-slate-400">
+        <a href="#" class="hover:text-cyan-400 transition-colors">سياسة الخصوصية</a>
+        <a href="#" class="hover:text-cyan-400 transition-colors">شروط الاستخدام</a>
+        <a href="#" class="hover:text-cyan-400 transition-colors">دليل الطالب الجامعي</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: Academic Calendar Side Drawer -->
+  <div id="calendarDrawer" onclick="if(event.target === this) toggleModal('calendarDrawer')" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden transition-opacity">
+    <div class="fixed left-0 top-0 bottom-0 w-full max-w-lg bg-white shadow-2xl flex flex-col overflow-hidden">
+      <!-- Drawer Header -->
+      <div class="bg-gradient-to-l from-[#0b1b3d] via-[#102a5c] to-[#0096c7] text-white p-5 shrink-0">
+        <div class="flex items-start justify-between gap-3">
+          <div class="space-y-1">
+            <div class="text-[11px] font-bold text-cyan-200">الهيئة الملكية للجبيل وينبع</div>
+            <h3 class="text-lg font-extrabold flex items-center gap-2">
+              <i data-lucide="calendar" class="w-5 h-5 text-cyan-300 shrink-0"></i>
+              <span>التقويم الأكاديمي — الفصل الدراسي الثاني (482)</span>
+            </h3>
+            <p class="text-xs text-slate-200 font-semibold">للعام الدراسي 1448 - 1449 هـ / 2026 - 2027 م</p>
+          </div>
+          <button onclick="toggleModal('calendarDrawer')" aria-label="إغلاق" class="p-1.5 text-white/80 hover:text-white hover:bg-white/10 rounded-lg transition-colors">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+        <!-- Color Legend -->
+        <div class="flex items-center gap-4 mt-3 pt-3 border-t border-white/15 text-[11px] text-slate-100">
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-blue-400"></span> المواعيد الأكاديمية والاختبارات</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span> الإجازات الرسمية</span>
+        </div>
+      </div>
+
+      <!-- Drawer Body: Scrollable Timeline Cards -->
+      <div class="p-5 overflow-y-auto space-y-3 flex-1 bg-slate-50">
+        <!-- 1. بداية الفصل الدراسي الثاني -->
+        <div class="p-3.5 rounded-xl bg-white border border-blue-200 shadow-sm hover:border-blue-400 transition-colors">
+          <div class="flex items-start justify-between gap-2">
+            <div class="font-bold text-sm text-slate-900 leading-snug">بداية الفصل الدراسي الثاني</div>
+            <span class="shrink-0 px-2.5 py-0.5 rounded-md bg-blue-900 text-white text-[11px] font-bold">الأحد</span>
+          </div>
+          <div class="mt-2.5 flex flex-wrap items-center gap-2 text-xs font-bold">
+            <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-800 border border-blue-200">1448/08/09 هـ</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">2027/01/17 م</span>
+          </div>
+        </div>
+
+        <!-- 2. نهاية فترة حذف وإضافة المقررات -->
+        <div class="p-3.5 rounded-xl bg-white border border-blue-200 shadow-sm hover:border-blue-400 transition-colors">
+          <div class="flex items-start justify-between gap-2">
+            <div class="font-bold text-sm text-slate-900 leading-snug">نهاية فترة حذف وإضافة المقررات</div>
+            <span class="shrink-0 px-2.5 py-0.5 rounded-md bg-blue-900 text-white text-[11px] font-bold">الخميس</span>
+          </div>
+          <div class="mt-2.5 flex flex-wrap items-center gap-2 text-xs font-bold">
+            <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-800 border border-blue-200">1448/08/13 هـ</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">2027/01/21 م</span>
+          </div>
+        </div>
+
+        <!-- 3. بداية فترة الاعتذار عن مقرر أو أكثر بعلامة (ع) -->
+        <div class="p-3.5 rounded-xl bg-white border border-blue-200 shadow-sm hover:border-blue-400 transition-colors">
+          <div class="flex items-start justify-between gap-2">
+            <div class="font-bold text-sm text-slate-900 leading-snug">بداية فترة الاعتذار عن مقرر أو أكثر بعلامة (ع)</div>
+            <span class="shrink-0 px-2.5 py-0.5 rounded-md bg-blue-900 text-white text-[11px] font-bold">الأحد</span>
+          </div>
+          <div class="mt-2.5 flex flex-wrap items-center gap-2 text-xs font-bold">
+            <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-800 border border-blue-200">1448/08/16 هـ</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">2027/01/24 م</span>
+          </div>
+        </div>
+
+        <!-- 4. بداية فترة إدخال طلبات تغيير التخصص وإدخال رغبات اختيار التخصص -->
+        <div class="p-3.5 rounded-xl bg-white border border-blue-200 shadow-sm hover:border-blue-400 transition-colors">
+          <div class="flex items-start justify-between gap-2">
+            <div class="font-bold text-sm text-slate-900 leading-snug">بداية فترة إدخال طلبات تغيير التخصص وإدخال رغبات اختيار التخصص</div>
+            <span class="shrink-0 px-2.5 py-0.5 rounded-md bg-blue-900 text-white text-[11px] font-bold">الأحد</span>
+          </div>
+          <div class="mt-2.5 flex flex-wrap items-center gap-2 text-xs font-bold">
+            <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-800 border border-blue-200">1448/09/07 هـ</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">2027/02/14 م</span>
+          </div>
+        </div>
+
+        <!-- 5. إجازة يوم التأسيس (بطاقة بنفسجية) -->
+        <div class="p-3.5 rounded-xl bg-purple-50 border border-purple-200 shadow-sm">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[10px] font-bold text-purple-700 bg-purple-100 px-2 py-0.5 rounded mb-1">إجازة رسمية</span>
+              <div class="font-bold text-sm text-purple-950 leading-snug">إجازة يوم التأسيس</div>
+            </div>
+            <span class="shrink-0 px-2.5 py-0.5 rounded-md bg-purple-700 text-white text-[11px] font-bold">الجمعة - الاثنين</span>
+          </div>
+          <div class="mt-2.5 flex flex-wrap items-center gap-2 text-xs font-bold">
+            <span class="px-2.5 py-1 rounded-lg bg-white text-purple-800 border border-purple-200">1448/09/12 – 1448/09/15 هـ</span>
+            <span class="px-2.5 py-1 rounded-lg bg-purple-100/70 text-purple-900 border border-purple-200">2027/02/19 – 2027/02/22 م</span>
+          </div>
+        </div>
+
+        <!-- 6. إجازة عيد الفطر (بطاقة بنفسجية) -->
+        <div class="p-3.5 rounded-xl bg-purple-50 border border-purple-200 shadow-sm">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[10px] font-bold text-purple-700 bg-purple-100 px-2 py-0.5 rounded mb-1">إجازة رسمية</span>
+              <div class="font-bold text-sm text-purple-950 leading-snug">إجازة عيد الفطر</div>
+            </div>
+            <span class="shrink-0 px-2.5 py-0.5 rounded-md bg-purple-700 text-white text-[11px] font-bold">الجمعة - السبت</span>
+          </div>
+          <div class="mt-2.5 flex flex-wrap items-center gap-2 text-xs font-bold">
+            <span class="px-2.5 py-1 rounded-lg bg-white text-purple-800 border border-purple-200">1448/09/19 – 1448/10/05 هـ</span>
+            <span class="px-2.5 py-1 rounded-lg bg-purple-100/70 text-purple-900 border border-purple-200">2027/02/26 – 2027/03/13 م</span>
+          </div>
+        </div>
+
+        <!-- 7. بداية الاختبارات النصفية -->
+        <div class="p-3.5 rounded-xl bg-white border border-blue-200 shadow-sm hover:border-blue-400 transition-colors">
+          <div class="flex items-start justify-between gap-2">
+            <div class="font-bold text-sm text-slate-900 leading-snug">بداية الاختبارات النصفية</div>
+            <span class="shrink-0 px-2.5 py-0.5 rounded-md bg-blue-900 text-white text-[11px] font-bold">الأحد</span>
+          </div>
+          <div class="mt-2.5 flex flex-wrap items-center gap-2 text-xs font-bold">
+            <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-800 border border-blue-200">1448/10/13 هـ</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">2027/03/21 م</span>
+          </div>
+        </div>
+
+        <!-- 8. نهاية فترة الاعتذار عن مقرر أو أكثر بعلامة (ع) ونهاية فترة الاعتذار عن الفصل الدراسي بعلامة (ع) -->
+        <div class="p-3.5 rounded-xl bg-white border border-blue-200 shadow-sm hover:border-blue-400 transition-colors">
+          <div class="flex items-start justify-between gap-2">
+            <div class="font-bold text-sm text-slate-900 leading-snug">نهاية فترة الاعتذار عن مقرر أو أكثر بعلامة (ع) ونهاية فترة الاعتذار عن الفصل الدراسي بعلامة (ع)</div>
+            <span class="shrink-0 px-2.5 py-0.5 rounded-md bg-blue-900 text-white text-[11px] font-bold">الثلاثاء</span>
+          </div>
+          <div class="mt-2.5 flex flex-wrap items-center gap-2 text-xs font-bold">
+            <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-800 border border-blue-200">1448/11/27 هـ</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">2027/05/04 م</span>
+          </div>
+        </div>
+
+        <!-- 9. إجازة عيد الأضحى (بطاقة بنفسجية) -->
+        <div class="p-3.5 rounded-xl bg-purple-50 border border-purple-200 shadow-sm">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[10px] font-bold text-purple-700 bg-purple-100 px-2 py-0.5 rounded mb-1">إجازة رسمية</span>
+              <div class="font-bold text-sm text-purple-950 leading-snug">إجازة عيد الأضحى</div>
+            </div>
+            <span class="shrink-0 px-2.5 py-0.5 rounded-md bg-purple-700 text-white text-[11px] font-bold">الجمعة - السبت</span>
+          </div>
+          <div class="mt-2.5 flex flex-wrap items-center gap-2 text-xs font-bold">
+            <span class="px-2.5 py-1 rounded-lg bg-white text-purple-800 border border-purple-200">1448/12/01 – 1448/12/16 هـ</span>
+            <span class="px-2.5 py-1 rounded-lg bg-purple-100/70 text-purple-900 border border-purple-200">2027/05/07 – 2027/05/22 م</span>
+          </div>
+        </div>
+
+        <!-- 10. نهاية فترة إدخال طلبات تغيير التخصص وإدخال رغبات اختيار التخصص -->
+        <div class="p-3.5 rounded-xl bg-white border border-blue-200 shadow-sm hover:border-blue-400 transition-colors">
+          <div class="flex items-start justify-between gap-2">
+            <div class="font-bold text-sm text-slate-900 leading-snug">نهاية فترة إدخال طلبات تغيير التخصص وإدخال رغبات اختيار التخصص</div>
+            <span class="shrink-0 px-2.5 py-0.5 rounded-md bg-blue-900 text-white text-[11px] font-bold">الخميس</span>
+          </div>
+          <div class="mt-2.5 flex flex-wrap items-center gap-2 text-xs font-bold">
+            <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-800 border border-blue-200">1448/12/21 هـ</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">2027/05/27 م</span>
+          </div>
+        </div>
+
+        <!-- 11. الاختبارات النهائية -->
+        <div class="p-3.5 rounded-xl bg-white border border-blue-200 shadow-sm hover:border-blue-400 transition-colors">
+          <div class="flex items-start justify-between gap-2">
+            <div class="font-bold text-sm text-slate-900 leading-snug">الاختبارات النهائية</div>
+            <span class="shrink-0 px-2.5 py-0.5 rounded-md bg-blue-900 text-white text-[11px] font-bold">الثلاثاء - الاثنين</span>
+          </div>
+          <div class="mt-2.5 flex flex-wrap items-center gap-2 text-xs font-bold">
+            <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-800 border border-blue-200">1448/12/26 – 1449/01/09 هـ</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">2027/06/01 – 2027/06/14 م</span>
+          </div>
+        </div>
+
+        <!-- 12. آخر يوم لاعتماد ورصد الدرجات النهائية الساعة 12:00م -->
+        <div class="p-3.5 rounded-xl bg-white border border-blue-200 shadow-sm hover:border-blue-400 transition-colors">
+          <div class="flex items-start justify-between gap-2">
+            <div class="font-bold text-sm text-slate-900 leading-snug">آخر يوم لاعتماد ورصد الدرجات النهائية الساعة 12:00م</div>
+            <span class="shrink-0 px-2.5 py-0.5 rounded-md bg-blue-900 text-white text-[11px] font-bold">الثلاثاء</span>
+          </div>
+          <div class="mt-2.5 flex flex-wrap items-center gap-2 text-xs font-bold">
+            <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-800 border border-blue-200">1449/01/10 هـ</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">2027/06/15 م</span>
+          </div>
+        </div>
+
+        <!-- 13. طلب الفرصة الإضافية -->
+        <div class="p-3.5 rounded-xl bg-white border border-blue-200 shadow-sm hover:border-blue-400 transition-colors">
+          <div class="flex items-start justify-between gap-2">
+            <div class="font-bold text-sm text-slate-900 leading-snug">طلب الفرصة الإضافية</div>
+            <span class="shrink-0 px-2.5 py-0.5 rounded-md bg-blue-900 text-white text-[11px] font-bold">الأربعاء</span>
+          </div>
+          <div class="mt-2.5 flex flex-wrap items-center gap-2 text-xs font-bold">
+            <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-800 border border-blue-200">1449/01/11 هـ</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">2027/06/16 م</span>
+          </div>
+        </div>
+
+        <!-- 14. آخر يوم دوام لأعضاء هيئة التدريس غير المشاركين في الفصل الصيفي -->
+        <div class="p-3.5 rounded-xl bg-white border border-blue-200 shadow-sm hover:border-blue-400 transition-colors">
+          <div class="flex items-start justify-between gap-2">
+            <div class="font-bold text-sm text-slate-900 leading-snug">آخر يوم دوام لأعضاء هيئة التدريس غير المشاركين في الفصل الصيفي</div>
+            <span class="shrink-0 px-2.5 py-0.5 rounded-md bg-blue-900 text-white text-[11px] font-bold">الخميس</span>
+          </div>
+          <div class="mt-2.5 flex flex-wrap items-center gap-2 text-xs font-bold">
+            <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-800 border border-blue-200">1449/01/12 هـ</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">2027/06/17 م</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drawer Footer -->
+      <div class="px-5 py-3 bg-white border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-500 shrink-0">
+        <span>المصدر: RCJY.gov.sa</span>
+        <span>صناعة وحياة</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Team Details -->
+  <div id="teamModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl p-6 sm:p-8 max-w-md w-full shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b pb-3">
+        <h3 class="text-lg font-bold text-slate-900">فريق التطوير</h3>
+        <button onclick="toggleModal('teamModal')" aria-label="إغلاق" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <ul class="space-y-3 text-sm text-slate-700">
+        <li class="flex items-center gap-3 p-2 bg-slate-50 rounded-lg"><span class="w-2 h-2 rounded-full bg-cyan-500"></span> <strong>يوسف المولد</strong> — تصميم وتطوير واجهة المستخدم</li>
+        <li class="flex items-center gap-3 p-2 bg-slate-50 rounded-lg"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> <strong>عبدالله فلاتة</strong> — البيانات والمرافق</li>
+        <li class="flex items-center gap-3 p-2 bg-slate-50 rounded-lg"><span class="w-2 h-2 rounded-full bg-purple-500"></span> <strong>أسامة الرسي</strong> — إعداد وتوثيق المشروع</li>
+        <li class="flex items-center gap-3 p-2 bg-slate-50 rounded-lg"><span class="w-2 h-2 rounded-full bg-blue-500"></span> <strong>عمر القحطاني</strong> — هيكلة وبنية البوابة</li>
+      </ul>
+      <button onclick="toggleModal('teamModal')" class="w-full py-2.5 bg-slate-900 text-white font-bold rounded-xl text-xs hover:bg-slate-800">تم</button>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    lucide.createIcons();
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    function toggleModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) modal.classList.toggle('hidden');
+    }
+
+    function triggerArshadMessage() {
+      toggleModal('arshadModal');
+    }
+
+    window.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        ['calendarDrawer', 'arshadModal', 'teamModal'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el && !el.classList.contains('hidden')) {
+            el.classList.add('hidden');
+          }
+        });
+      }
+    });
+  </script>
+
+  <!-- INTERACTIVE MAP & PHOTO SCROLLER LOGIC -->
+  <script>
+    const buildingData = {
+      admin: {
+        category: "الإدارة والقيادة",
+        wing: "القطاع الأوسط",
+        icon: "fa-landmark",
+        iconGrad: "from-cyan-500 to-blue-600",
+        badgeBg: "bg-cyan-500/20 text-cyan-300 border-cyan-500/30",
+        title: "مبنى الإدارة ومصادر الإعلام",
+        subtitle: "مبنى الإدارة + المسرح + مركز الكتب والطباعة",
+        searchKeys: "administration admin management leadership الإدارة المسرح الكتب",
+        photos: ["admin 1.jpg", "admin 2.jpg", "admin 3.jpg"],
+        desc: "يضم إدارة الكلية، والمسرح الرئيسي، وشؤون التعليم والتدريب (جناح 1)، وقسم الدراسات العامة (جناح 6)، ومركز مصادر الإعلام.",
+        facilities: [
+          "وكالة شؤون التعليم والتدريب (جناح 1)",
+          "قسم الدراسات العامة (جناح 6)",
+          "المسرح الرئيسي ومركز الطباعة والكتب"
+        ],
+        zone: "القطاع الأوسط"
+      },
+      elc: {
+        category: "مركز أكاديمي",
+        wing: "الساحة الشمالية",
+        icon: "fa-book-open",
+        iconGrad: "from-blue-500 to-indigo-600",
+        badgeBg: "bg-blue-500/20 text-blue-300 border-blue-500/30",
+        title: "مركز اللغة الإنجليزية (ELC)",
+        subtitle: "السنة التحضيرية ومهارات اللغة",
+        searchKeys: "english language center elc eng اللغة الانجليزية التحضيرية",
+        photos: ["eng 1.jpeg", "eng 2.jpg", "eng 3.jpg"],
+        desc: "مرفق متخصص لتعليم اللغة الإنجليزية وتزويد طلاب السنة التحضيرية والتخصصات التقنية بالكفاءة اللغوية المهنية.",
+        facilities: [
+          "معامل اللغات والقاعات الدراسية الذكية",
+          "مركز اختبارات اللغة الإنجليزية للسنة التحضيرية",
+          "مكاتب أعضاء هيئة التدريس والتعلم الذاتي"
+        ],
+        zone: "الساحة الشمالية"
+      },
+      mmet: {
+        category: "قسم هندسي",
+        wing: "الأجنحة من 1 إلى 7",
+        icon: "fa-gears",
+        iconGrad: "from-amber-500 to-orange-600",
+        badgeBg: "bg-amber-500/20 text-amber-300 border-amber-500/30",
+        title: "قسم الدراسات العامة والهندسة ",
+        subtitle: "مرافق الدراسات العامة ومعامل الهندسة ",
+        searchKeys: "mechanical engineering mmet الهندسة الميكانيكية التصنيع الورش",
+        photos: ["GS.jpg", "GS 1.jpg", "GS 2.jpg"],
+        desc: "مجمع هندسي متخصص يضم ورش عمل ميكانيكية تطبيقية (CAD)، يستضيف برامج طلاب السنة التحضيرية,مختبرات الديناميكا الحرارية ووحدات التصنيع. ",
+        facilities: [
+          "ورش التصنيع وماكينات التحكم الرقمي (CNC)",
+          "الدراسات العامة - الجناح 6 - الإدارة",
+          "مراكز المحاكاة والتصميم (CAD/CAM)"
+        ],
+        zone: "الجناح الغربي"
+      },
+      chet: {
+        category: "قسم هندسي",
+        wing: "القطاع الشمالي الشرقي",
+        icon: "fa-flask",
+        iconGrad: "from-rose-500 to-pink-600",
+        badgeBg: "bg-rose-500/20 text-rose-300 border-rose-500/30",
+        title: "الهندسة الكيميائية (CHET)",
+        subtitle: "تقنية الهندسة الكيميائية والعمليات",
+        searchKeys: "chemical engineering chet che الهندسة الكيميائية المختبرات",
+        photos: ["chem1.jpeg", "chem 2.jpg", "chem 3.jpg"],
+        desc: "مختبرات متطورة للمعالجة الكيميائية، وتقنية البوليمرات، والكيمياء التحليلية لدعم هندسة العمليات الصناعية.",
+        facilities: [
+          "وحدات التحكم في العمليات الكيميائية",
+          "مختبرات البوليمرات والاختبارات التحليلية",
+          "منصات اختبارات السلامة الصناعية"
+        ],
+        zone: "المنطقة الشمالية الشرقية"
+      },
+      elet: {
+        category: "قسم هندسي",
+        wing: "القطاع الأوسط الشرقي",
+        icon: "fa-bolt",
+        iconGrad: "from-purple-500 to-indigo-600",
+        badgeBg: "bg-purple-500/20 text-purple-300 border-purple-500/30",
+        title: "الهندسة الكهربائية (ELET)",
+        subtitle: "القوى الكهربائية والأتمتة والإلكترونيات",
+        searchKeys: "electrical engineering elet الهندسة الكهربائية الطاقة",
+        photos: ["elec 1.jpg", "elec 2.jpg", "elec 3.jpg"],
+        desc: "يركز القسم على هندسة القوى الكهربائية، والإلكترونيات الدقيقة، والآلات الدقيقة والتحكم، والاتصالات، وتقنية الأتمتة الصناعية.",
+        facilities: [
+          "مختبرات القوى الكهربائية والجهد العالي",
+          "أجنحة محاكاة أنظمة التحكم والأتمتة (PLC)",
+          "مختبرات الإلكترونيات والمتحكمات الدقيقة"
+        ],
+        zone: "الساحة الشرقية"
+      },
+      mit: {
+        category: "قسم أكاديمي وتقني",
+        wing: "المجمع الشمالي الشرقي",
+        icon: "fa-laptop-code",
+        iconGrad: "from-emerald-500 to-teal-600",
+        badgeBg: "bg-emerald-500/20 text-emerald-300 border-emerald-500/30",
+        title: "الإدارة وتقنية المعلومات (MIT)",
+        subtitle: "الحاسب والشبكات وإدارة الأعمال",
+        searchKeys: "management it mit computer الإدارة وتقنية المعلومات الحاسب الشبكات",
+        photos: ["mit 1.jpeg", "mit 2.jpg", "mit 3.jpg"],
+        desc: "مراكز حوسبة حديثة، ومختبرات شبكات متقدمة، وأجنحة برمجيات المؤسسات، وقاعات دراسية متخصصة في إدارة الأعمال.",
+        facilities: [
+          "مختبرات سيسكو للشبكات والخوادم",
+          "محطات عمل هندسة وتطوير البرمجيات",
+          "قاعات محاكاة إدارة الأعمال والمحاسبة"
+        ],
+        zone: "القطاع الشمالي الشرقي"
+      },
+      gym: {
+        category: "مرافق طلابية",
+        wing: "قطاع الترفيه الغربي",
+        icon: "fa-dumbbell",
+        iconGrad: "from-cyan-500 to-teal-500",
+        badgeBg: "bg-cyan-500/20 text-cyan-300 border-cyan-500/30",
+        title: "القاعة متعددة الأغراض والصالة الرياضية",
+        subtitle: "الأنشطة الرياضية واللياقة البدنية",
+        searchKeys: "gym mph sports recreation الصالة الرياضية النادي الملاعب",
+        photos: ["gym 1.jpg", "gym 2.jpg", "gym 3.jpg"],
+        desc: "مرفق رياضي متكامل يضم ملاعب رياضية داخلية، وصالة لياقة بدنية، ومسبحاً، ومناطق ترفيهية مخصصة للطلاب.",
+        facilities: [
+          "صالة لياقة بدنية متكاملة وأجهزة أوزان",
+          "ملاعب داخلية لكرة السلة والكرة الطائرة",
+          "غرف تبديل الملابس ومركز الأنشطة الطلابية"
+        ],
+        zone: "المجمع الغربي"
+      },
+      dorms: {
+        category: "سكن الطلاب",
+        wing: "المنطقة السكنية الشرقية",
+        icon: "fa-hotel",
+        iconGrad: "from-yellow-500 to-amber-600",
+        badgeBg: "bg-yellow-500/20 text-yellow-300 border-yellow-500/30",
+        title: "السكن الطلابي",
+        subtitle: "مجمعات الإقامة والخدمات الطلابية",
+        searchKeys: "dorms housing accommodation السكن الطلابي المطعم العيادة",
+        photos: ["dorms1.jpg", "dorms 2.jpeg", "dorms 3.jpg"],
+        desc: "مجمعات سكنية متكاملة توفر السكن، وصالات الطعام، وقاعات المذاكرة، والاستراحات الترفيهية لطلاب الكلية المقيمين.",
+        facilities: [
+          "مباني السكن الطلابي الحديثة والكلاسيكية",
+          "صالة الطعام والمطعم الرئيسي للطلاب",
+          "العيادة الطبية والخدمات التجارية داخل الحرم"
+        ],
+        zone: "المنطقة السكنية الشرقية"
+      },
+      training: {
+        category: "التدريب والبحوث",
+        wing: "القطاع الجنوبي الغربي",
+        icon: "fa-chalkboard-user",
+        iconGrad: "from-violet-500 to-purple-600",
+        badgeBg: "bg-violet-500/20 text-violet-300 border-violet-500/30",
+        title: "مركز التدريب",
+        subtitle: "التدريب والبرامج وفرع التدريب النسائي وقاعة المؤتمرات",
+        searchKeys: "training center director women branch auditorium saud al-thunayan مركز التدريب مدير التدريب والبرامج فرع التدريب النسائي قاعة الأمير سعود بن عبدالله الثنيان",
+        photos: ["train 1.png", "train 2.png", "train 3.png"],
+        desc: "مركز متخصص للتدريب والبحوث يضم مكتب مدير التدريب والبرامج، وفرع التدريب النسائي، وقاعة الأمير سعود بن عبدالله الثنيان للبحوث والتدريب.",
+        facilities: [
+          "مدير التدريب والبرامج",
+          "فرع التدريب النسائي",
+          "قاعة الأمير سعود بن عبدالله الثنيان للبحوث والتدريب"
+        ],
+        zone: "القطاع الجنوبي الغربي"
+      }
+    };
+
+    let activeBuildingKey = 'admin';
+    let currentPhotoIndex = 0;
+
+    function renderBuildingPhoto() {
+      const data = buildingData[activeBuildingKey];
+      const photos = data.photos || [];
+      const photoEl = document.getElementById('cardPhoto');
+      const counterEl = document.getElementById('photoCounter');
+      const dotsEl = document.getElementById('photoDots');
+
+      if (photos.length === 0) return;
+
+      photoEl.src = photos[currentPhotoIndex];
+      photoEl.alt = `${data.title} - صورة ${currentPhotoIndex + 1}`;
+      counterEl.innerText = `صورة ${currentPhotoIndex + 1} / ${photos.length}`;
+
+      dotsEl.innerHTML = '';
+      photos.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = `h-2 rounded-full transition-all ${idx === currentPhotoIndex ? 'w-4 bg-cyan-400' : 'w-2 bg-slate-500 hover:bg-slate-300'}`;
+        dot.onclick = () => {
+          currentPhotoIndex = idx;
+          renderBuildingPhoto();
+        };
+        dotsEl.appendChild(dot);
+      });
+    }
+
+    function nextBuildingPhoto() {
+      const photos = buildingData[activeBuildingKey].photos || [];
+      if (photos.length === 0) return;
+      currentPhotoIndex = (currentPhotoIndex + 1) % photos.length;
+      renderBuildingPhoto();
+    }
+
+    function prevBuildingPhoto() {
+      const photos = buildingData[activeBuildingKey].photos || [];
+      if (photos.length === 0) return;
+      currentPhotoIndex = (currentPhotoIndex - 1 + photos.length) % photos.length;
+      renderBuildingPhoto();
+    }
+
+    function showBuildingDetails(key) {
+      const data = buildingData[key];
+      if (!data) return;
+
+      activeBuildingKey = key;
+      currentPhotoIndex = 0;
+
+      document.getElementById('cardCategory').innerText = data.category;
+      document.getElementById('cardCategory').className = `px-2.5 py-1 rounded-md text-[10px] font-bold border ${data.badgeBg}`;
+      document.getElementById('cardWing').innerText = data.wing;
+      
+      const iconBg = document.getElementById('cardIconBg');
+      iconBg.className = `w-10 h-10 rounded-xl bg-gradient-to-tr ${data.iconGrad} flex items-center justify-center text-white text-base shrink-0 shadow-md`;
+      
+      document.getElementById('cardIcon').className = `fa-solid ${data.icon}`;
+      document.getElementById('cardTitle').innerText = data.title;
+      document.getElementById('cardSubtitle').innerText = data.subtitle;
+      document.getElementById('cardDescription').innerText = data.desc;
+      document.getElementById('cardZone').innerHTML = `<i class="fa-solid fa-location-dot text-cyan-400 ml-1"></i> ${data.zone}`;
+
+      // Render dynamic photos for the selected building
+      renderBuildingPhoto();
+
+      // Update Facilities List
+      const listContainer = document.getElementById('cardFacilities');
+      listContainer.innerHTML = '';
+      data.facilities.forEach(item => {
+        const li = document.createElement('li');
+        li.className = 'flex items-center gap-1.5';
+        li.innerHTML = `<i class="fa-solid fa-circle-check text-cyan-400 text-[10px]"></i> ${item}`;
+        listContainer.appendChild(li);
+      });
+    }
+
+    function previewBuilding(key) {
+      showBuildingDetails(key);
+    }
+
+    function searchLocation() {
+      const query = document.getElementById('mapSearchInput').value.toLowerCase();
+      for (let key in buildingData) {
+        const b = buildingData[key];
+        if (
+          b.title.toLowerCase().includes(query) ||
+          b.subtitle.toLowerCase().includes(query) ||
+          b.category.toLowerCase().includes(query) ||
+          (b.searchKeys && b.searchKeys.toLowerCase().includes(query))
+        ) {
+          showBuildingDetails(key);
+          break;
+        }
+      }
+    }
+
+    function getDirections() {
+      const currentTitle = document.getElementById('cardTitle').innerText;
+      alert(`تحديد المسار والتفاصيل للمبنى: ${currentTitle}`);
+    }
+
+    function filterCategory(cat) {
+      const pins = document.querySelectorAll('.map-pin-hotspot');
+      pins.forEach(pin => {
+        pin.style.opacity = '1';
+      });
+      if (cat === 'academic') showBuildingDetails('mit');
+      else if (cat === 'facility') showBuildingDetails('gym');
+      else if (cat === 'housing') showBuildingDetails('dorms');
+      else showBuildingDetails('admin');
+    }
+
+    // Initialize default card photo scroller on load
+    showBuildingDetails('admin');
+  </script>
+</body>
+</html>
